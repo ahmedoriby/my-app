@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">mughtarib</string>
+    <string name="title_activity_main">mughtarib</string>
+    <string name="package_name">com.sakan.app</string>
+    <string name="custom_url_scheme">com.sakan.app</string>
+</resources>
