@@ -22,12 +22,16 @@ export type Screen =
   | 'PlaceDetails'
   | 'ChatList'
   | 'ChatWindow'
-  | 'HousingDetails';
+  | 'HousingDetails'
+  | 'AddListing';
 
 export interface UserData {
   name: string;
   avatar: string;
   city?: string;
+  authMethod?: 'google' | 'email';
+  email?: string;
+  phone?: string;
 }
 
 export interface Place {
@@ -81,6 +85,7 @@ export interface HousingListing {
   descriptionEn?: string;
   descriptionAr?: string;
   mapUrl?: string;
+  city?: string;
 }
 
 export interface AppContextType {
@@ -100,6 +105,13 @@ export interface AppContextType {
   setSelectedFacility: (f: Facility | null) => void;
   selectedHousing: HousingListing | null;
   setSelectedHousing: (h: HousingListing | null) => void;
+  darkMode: boolean;
+  toggleDarkMode: () => void;
+  housingListings: HousingListing[];
+  addHousingListing: (listing: HousingListing) => void;
+  resetHousingListings: () => void;
+  savedListings: HousingListing[];
+  toggleSaveListing: (listing: HousingListing) => void;
 }
 
 export const AppContext = createContext<AppContextType>({
@@ -119,4 +131,11 @@ export const AppContext = createContext<AppContextType>({
   setSelectedFacility: () => {},
   selectedHousing: null,
   setSelectedHousing: () => {},
+  darkMode: false,
+  toggleDarkMode: () => {},
+  housingListings: [],
+  addHousingListing: () => {},
+  resetHousingListings: () => {},
+  savedListings: [],
+  toggleSaveListing: () => {},
 });

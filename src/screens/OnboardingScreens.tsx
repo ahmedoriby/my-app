@@ -6,11 +6,11 @@ import { logoImg } from '../logoImage';
 import { backpackImg } from '../backpackImg';
 
 export function Splash() {
-  const { replace } = useContext(AppContext);
+  const { replace, user } = useContext(AppContext);
   useEffect(() => {
-    const t = setTimeout(() => replace('Onboarding'), 3000);
+    const t = setTimeout(() => replace(user ? 'Home' : 'Onboarding'), 3000);
     return () => clearTimeout(t);
-  }, [replace]);
+  }, [replace, user]);
 
   return (
     <div className="absolute inset-0 bg-primary flex flex-col items-center justify-center">
@@ -60,7 +60,7 @@ export function Onboarding() {
   const pages = [
     { bg: 'bg-black', indicator: 'bg-white', textDark: false },
     { bg: 'bg-primary', indicator: 'bg-white', textDark: false },
-    { bg: 'bg-white', indicator: 'bg-primary', textDark: true },
+    { bg: 'bg-white dark:bg-gray-900', indicator: 'bg-primary dark:bg-accent', textDark: true },
   ];
   const cur = pages[page];
 
@@ -106,7 +106,7 @@ export function Onboarding() {
       {/* Skip — always z-20, text white on page 0 */}
       <div className="flex justify-end px-6 pt-12 z-20 relative">
         <button
-          className={`font-semibold text-sm ${!cur.textDark ? 'text-white/75' : 'text-gray-500'} active:opacity-60`}
+          className={`font-semibold text-sm ${!cur.textDark ? 'text-white/75' : 'text-gray-500 dark:text-gray-400'} active:opacity-60`}
           onClick={() => replace('Welcome')}
         >
           Skip
@@ -216,10 +216,10 @@ export function Onboarding() {
                 </div>
 
                 <div className="px-8 pt-4 pb-2 text-center">
-                  <h2 className="text-[26px] leading-tight font-bold text-gray-900 mb-4">
+                  <h2 className="text-[26px] leading-tight font-bold text-gray-900 dark:text-white mb-4">
                     You're not alone <span className="text-accent">abroad</span>
                   </h2>
-                  <p className="text-gray-500 text-[14px] leading-relaxed">
+                  <p className="text-gray-500 dark:text-gray-400 text-[14px] leading-relaxed">
                     Smart alerts keep you updated on housing, facilities and messages — in real time.
                   </p>
                 </div>
@@ -246,7 +246,7 @@ export function Onboarding() {
               className={`h-2 rounded-full transition-all duration-300 ${
                 page === i
                   ? `w-6 ${cur.indicator}`
-                  : `w-2 ${cur.textDark ? 'bg-gray-300' : 'bg-white/30'}`
+                  : `w-2 ${cur.textDark ? 'bg-gray-300 dark:bg-gray-700' : 'bg-white/30'}`
               }`}
             />
           ))}

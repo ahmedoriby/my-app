@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { AppContext, Facility, HousingListing } from '../types';
 import { AppButton, BackButton } from '../components/ui';
-import { Search, MessageSquare, User, Home as HomeIcon, MapPin, Phone, Star, ChevronRight } from 'lucide-react';
+import { Search, MessageSquare, User, Home as HomeIcon, MapPin, Phone, Star, ChevronRight, ChevronLeft, Sun, Moon } from 'lucide-react';
 import { tantaImg, mansouraImg, alexandriaImg, cairoImg } from '../cityImages';
 import { logoImg } from '../logoImage';
 
@@ -32,17 +32,17 @@ export function ChooseCity() {
   };
 
   return (
-    <div className="absolute inset-0 bg-background flex flex-col pt-12 px-6 pb-8 h-full overflow-y-auto">
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col pt-12 px-6 pb-8 h-full overflow-y-auto">
       <div className="flex items-center justify-between mb-8">
         <div className={`flex items-center ${language === 'arabic' ? '-mr-2' : '-ml-2'} cursor-pointer hover:opacity-80`} onClick={goBack}>
           <BackButton />
-          <span className={`font-semibold text-gray-800 text-sm ${language === 'arabic' ? '-ml-2' : '-mr-2'}`}>{t('Back', 'رجوع')}</span>
+          <span className={`font-semibold text-gray-800 dark:text-gray-200 text-sm ${language === 'arabic' ? '-ml-2' : '-mr-2'}`}>{t('Back', 'رجوع')}</span>
         </div>
-        {!isEditing && <span className={`font-semibold text-gray-800 ${language === 'arabic' ? 'ml-2' : 'mr-2'}`}>{t('Sign up', 'إنشاء حساب')}</span>}
+        {!isEditing && <span className={`font-semibold text-gray-800 dark:text-gray-200 ${language === 'arabic' ? 'ml-2' : 'mr-2'}`}>{t('Sign up', 'إنشاء حساب')}</span>}
       </div>
 
-      <h1 className="text-[26px] font-bold text-gray-900 mb-2">{t('Choose your city', 'اختر مدينتك')}</h1>
-      <p className="text-gray-500 text-sm mb-8">{t("Here's information about the new City", 'إليك بعض المعلومات عن المدينة الجديدة')}</p>
+      <h1 className="text-[26px] font-bold text-gray-900 dark:text-white mb-2">{t('Choose your city', 'اختر مدينتك')}</h1>
+      <p className="text-gray-500 dark:text-gray-400 text-sm mb-8">{t("Here's information about the new City", 'إليك بعض المعلومات عن المدينة الجديدة')}</p>
 
       <div className="grid grid-cols-2 gap-4 flex-1 content-start">
         {cities.map((city, idx) => (
@@ -51,7 +51,7 @@ export function ChooseCity() {
             className="group cursor-pointer"
             onClick={() => setSelected(idx)}
           >
-            <div className={`w-full aspect-[4/3] rounded-[24px] overflow-hidden relative transition-all duration-200 ${selected === idx ? 'ring-4 ring-primary shadow-xl scale-[0.97]' : 'shadow-md'}`}>
+            <div className={`w-full aspect-[4/3] rounded-[24px] overflow-hidden relative transition-all duration-200 ${selected === idx ? 'ring-4 ring-primary dark:ring-accent shadow-xl scale-[0.97]' : 'shadow-md dark:shadow-gray-900'}`}>
               <img src={city.img} alt={language === 'arabic' ? city.displayAr : city.displayEn} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               {/* City name overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
@@ -61,7 +61,7 @@ export function ChooseCity() {
                 </p>
               </div>
               {selected === idx && (
-                <div className="absolute top-2.5 right-2.5 w-7 h-7 bg-primary rounded-full flex items-center justify-center shadow-lg">
+                <div className="absolute top-2.5 right-2.5 w-7 h-7 bg-primary dark:bg-accent rounded-full flex items-center justify-center shadow-lg">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l4 4L19 7"/></svg>
                 </div>
               )}
@@ -70,7 +70,7 @@ export function ChooseCity() {
         ))}
       </div>
 
-      <div className="pt-6 mt-auto bg-background">
+      <div className="pt-6 mt-auto bg-background dark:bg-gray-950">
         <AppButton onPress={handleNext} className="shadow-lg">{t('Next', 'التالي')}</AppButton>
       </div>
     </div>
@@ -78,11 +78,11 @@ export function ChooseCity() {
 }
 
 export function Success() {
-  const { replace, language } = useContext(AppContext);
+  const { replace, language, darkMode } = useContext(AppContext);
   const t = (en: string, ar: string) => language === 'arabic' ? ar : en;
   
   return (
-    <div className="absolute inset-0 bg-white flex flex-col items-center justify-center p-6 h-full">
+    <div className="absolute inset-0 bg-white dark:bg-gray-950 flex flex-col items-center justify-center p-6 h-full">
       <div className="absolute text-2xl top-20 left-10 text-blue-500 rotate-12">🎉</div>
       <div className="absolute text-2xl top-40 right-10 text-yellow-400 -rotate-12">🎊</div>
       <div className="absolute text-xl bottom-40 left-16 text-purple-400 rotate-45">✨</div>
@@ -97,9 +97,9 @@ export function Success() {
         <div className="absolute w-full h-full rounded-full border-[1px] border-accent/30 scale-100"></div>
         <div className="absolute w-[80%] h-[80%] border-[2px] border-accent/40 rounded-full scale-100"></div>
         <div className="absolute w-[60%] h-[60%] border-[3px] border-accent/50 rounded-full scale-100"></div>
-        <div className="w-[40%] h-[40%] bg-primary rounded-full flex items-center justify-center shadow-xl z-10">
+        <div className="w-[40%] h-[40%] bg-primary dark:bg-accent rounded-full flex items-center justify-center shadow-xl z-10">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 13L9 17L19 7" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M5 13L9 17L19 7" stroke={darkMode ? "#213144" : "white"} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </div>
       </motion.div>
@@ -108,7 +108,7 @@ export function Success() {
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.2 }}
-        className="text-3xl font-bold text-gray-900 mb-3"
+        className="text-3xl font-bold text-gray-900 dark:text-white mb-3"
       >
         {t('Congratulations', 'تهانينا')}
       </motion.h1>
@@ -116,7 +116,7 @@ export function Success() {
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.3 }}
-        className="text-gray-700 text-lg mb-16"
+        className="text-gray-700 dark:text-gray-300 text-lg mb-16"
       >
         {t('your account is now active', 'حسابك الآن مفعل')}
       </motion.p>
@@ -129,11 +129,13 @@ export function Success() {
 }
 
 export function Home({ isProfileTab = false }: { isProfileTab?: boolean }) {
-  const { user, replace, navigate, language, setSelectedPlace } = useContext(AppContext);
+  const { user, replace, navigate, language, setSelectedPlace, housingListings, setSelectedHousing, setSelectedFacility } = useContext(AppContext);
   const userName = user?.name || '';
   const userAvatar = user?.avatar || '';
   const userCity = user?.city || 'Tanta';
   const searchRef = useRef<HTMLInputElement>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showResults, setShowResults] = useState(false);
 
   const t = (en: string, ar: string) => language === 'arabic' ? ar : en;
 
@@ -148,6 +150,26 @@ export function Home({ isProfileTab = false }: { isProfileTab?: boolean }) {
     : hour < 17
     ? t('Good afternoon', 'مساء النور')
     : t('Good evening', 'مساء الخير');
+
+  // Search filter datasets
+  const currentListings = housingListings.filter(p => p.city?.toLowerCase() === userCity.toLowerCase());
+  const cityFacilities = ALL_FACILITIES[userCity] || ALL_FACILITIES['Tanta'];
+
+  const filteredListings = searchQuery.trim() === '' ? [] : currentListings.filter(p => 
+    p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    p.titleAr.includes(searchQuery) ||
+    p.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    p.locationAr.includes(searchQuery)
+  );
+
+  const filteredFacilities = searchQuery.trim() === '' ? [] : cityFacilities.filter(f => 
+    f.nameEn.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    f.nameAr.includes(searchQuery) ||
+    f.addressEn.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    f.addressAr.includes(searchQuery)
+  );
+
+  const totalResults = filteredListings.length + filteredFacilities.length;
 
   const touristData: Record<string, any[]> = {
     'Tanta': [
@@ -313,41 +335,129 @@ export function Home({ isProfileTab = false }: { isProfileTab?: boolean }) {
   const displayCity = language === 'arabic' ? (translatedCities[userCity] || userCity) : userCity;
 
   return (
-    <div className="absolute inset-0 bg-background flex flex-col">
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col">
       {/* Top Section */}
-      <div className="px-6 pt-12 pb-5 bg-background sticky top-0 z-20">
+      <div className="px-6 pt-12 pb-5 bg-background dark:bg-gray-950 sticky top-0 z-20 transition-colors">
         <div className="flex items-center gap-4 mb-5">
-          <div className="w-14 h-14 rounded-[20px] overflow-hidden shadow-sm border-2 border-white">
+          <div className="w-14 h-14 rounded-[20px] overflow-hidden shadow-sm border-2 border-white dark:border-gray-800">
             {userAvatar ? (
               <img src={userAvatar} alt="Avatar" className="w-full h-full object-cover" />
             ) : (
-              <div className="w-full h-full bg-primary flex items-center justify-center text-white text-xl font-bold">
+              <div className="w-full h-full bg-primary dark:bg-accent flex items-center justify-center text-white dark:text-primary text-xl font-bold">
                 {userName ? userName[0].toUpperCase() : '?'}
               </div>
             )}
           </div>
           <div>
-            <p className="text-sm text-gray-500 font-medium">{greeting} 👋</p>
-            <h2 className="text-xl font-bold text-gray-900 leading-tight">
+            <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">{greeting} 👋</p>
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white leading-tight">
               {userName || t('Welcome!', 'أهلاً!')}
             </h2>
           </div>
         </div>
 
-        <div className="relative">
+        <div className="relative z-30">
           <div className={`absolute ${language === 'arabic' ? 'right-4' : 'left-4'} top-1/2 -translate-y-1/2 text-gray-400`}>
             <Search size={20} />
           </div>
           <input
             ref={searchRef}
             type="text"
-            placeholder={t("Search for housing...", "ابحث عن سكن...")}
-            className={`w-full rounded-full border border-gray-200 bg-white py-[14px] text-[15px] shadow-sm outline-none focus:border-primary ${language === 'arabic' ? 'pr-12 pl-28' : 'pl-12 pr-28'}`}
+            value={searchQuery}
+            onChange={e => {
+              setSearchQuery(e.target.value);
+              setShowResults(true);
+            }}
+            onFocus={() => setShowResults(true)}
+            placeholder={t("Search for housing or facilities...", "ابحث عن سكن أو مرافق...")}
+            className={`w-full rounded-full border border-gray-200 dark:border-gray-850 bg-white dark:bg-gray-900 py-[14px] text-[15px] text-gray-900 dark:text-white shadow-sm outline-none focus:border-primary dark:focus:border-accent transition-colors ${language === 'arabic' ? 'pr-12 pl-32' : 'pl-12 pr-32'}`}
           />
-          <div className={`absolute ${language === 'arabic' ? 'left-2' : 'right-2'} top-1/2 -translate-y-1/2 bg-primary/10 rounded-full py-1.5 px-3 flex items-center gap-1`}>
-            <MapPin size={14} className="text-primary" />
-            <span className="text-sm font-semibold text-primary">{displayCity}</span>
+          <div className={`absolute ${language === 'arabic' ? 'left-2' : 'right-2'} top-1/2 -translate-y-1/2 bg-primary/10 dark:bg-accent/15 rounded-full py-1.5 px-3 flex items-center gap-1 shrink-0`}>
+            <MapPin size={14} className="text-primary dark:text-accent" />
+            <span className="text-sm font-semibold text-primary dark:text-accent">{displayCity}</span>
           </div>
+
+          {/* Autocomplete Search Results dropdown overlay */}
+          <AnimatePresence>
+            {showResults && searchQuery.trim() !== '' && (
+              <>
+                <div className="fixed inset-0 z-10" onClick={() => setShowResults(false)} />
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  className="absolute left-0 right-0 mt-3 bg-white/90 dark:bg-gray-900/95 backdrop-blur-md rounded-3xl shadow-xl max-h-[380px] overflow-y-auto border border-gray-100 dark:border-gray-800 z-20 py-2.5 flex flex-col transition-all divide-y divide-gray-100/50 dark:divide-gray-800/50"
+                >
+                  <div className="px-5 py-2 flex justify-between items-center text-xs font-bold text-gray-400 dark:text-gray-500 bg-gray-50/50 dark:bg-gray-950/20">
+                    <span>{t(`Found ${totalResults} results`, `وجدت ${totalResults} نتائج`)}</span>
+                    <button onClick={() => setSearchQuery('')} className="text-red-500 hover:opacity-85">{t('Clear', 'مسح')}</button>
+                  </div>
+
+                  {/* Listings matches */}
+                  {filteredListings.length > 0 && (
+                    <div className="p-2.5">
+                      <p className="text-[11px] font-bold text-primary dark:text-accent px-2.5 mb-1.5">{t('Housing Listings', 'عروض السكن')}</p>
+                      <div className="flex flex-col gap-1">
+                        {filteredListings.map(lst => (
+                          <div
+                            key={lst.title}
+                            onClick={() => {
+                              setSelectedHousing(lst);
+                              setShowResults(false);
+                              navigate('HousingDetails');
+                            }}
+                            className="flex items-center gap-3 p-2 hover:bg-primary/5 dark:hover:bg-accent/10 rounded-2xl cursor-pointer transition-colors active:scale-[0.98]"
+                          >
+                            <img src={lst.img} alt="" className="w-11 h-11 object-cover rounded-xl shrink-0" />
+                            <div className="flex-1 min-w-0">
+                              <p className="font-bold text-xs text-gray-900 dark:text-white truncate">{language === 'arabic' ? lst.titleAr : lst.title}</p>
+                              <p className="text-[10px] text-gray-500 dark:text-gray-400 truncate">{language === 'arabic' ? lst.locationAr : lst.location}</p>
+                            </div>
+                            <span className="text-[11px] font-bold text-primary dark:text-accent bg-primary/5 dark:bg-accent/20 px-2 py-1 rounded-full shrink-0">{language === 'arabic' ? lst.priceAr : lst.price}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Facilities matches */}
+                  {filteredFacilities.length > 0 && (
+                    <div className="p-2.5">
+                      <p className="text-[11px] font-bold text-green-600 dark:text-green-400 px-2.5 mb-1.5">{t('Public Facilities', 'المرافق والخدمات')}</p>
+                      <div className="flex flex-col gap-1">
+                        {filteredFacilities.map(fac => (
+                          <div
+                            key={fac.nameEn}
+                            onClick={() => {
+                              setSelectedFacility(fac);
+                              setShowResults(false);
+                              navigate('FacilityDetails');
+                            }}
+                            className="flex items-center gap-3 p-2 hover:bg-green-500/5 dark:hover:bg-green-500/10 rounded-2xl cursor-pointer transition-colors active:scale-[0.98]"
+                          >
+                            <img src={fac.img} alt="" className="w-11 h-11 object-cover rounded-xl shrink-0" />
+                            <div className="flex-1 min-w-0">
+                              <p className="font-bold text-xs text-gray-900 dark:text-white truncate">{language === 'arabic' ? fac.nameAr : fac.nameEn}</p>
+                              <p className="text-[10px] text-gray-500 dark:text-gray-400 truncate">{language === 'arabic' ? fac.addressAr : fac.addressEn}</p>
+                            </div>
+                            <span className="text-[9px] font-bold bg-green-50 dark:bg-green-950/40 text-green-600 dark:text-green-400 px-2 py-1 rounded-full shrink-0">
+                              {t(fac.category, fac.category === 'Hospitals' ? 'مستشفى' : fac.category === 'Clubs' ? 'نادي' : 'مواصلات')}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {totalResults === 0 && (
+                    <div className="px-6 py-8 text-center text-gray-400 dark:text-gray-500 text-xs">
+                      🔍 {t('No matches found for your search', 'لا توجد نتائج مطابقة لبحثك')}
+                    </div>
+                  )}
+                </motion.div>
+              </>
+            )}
+          </AnimatePresence>
         </div>
       </div>
 
@@ -355,7 +465,7 @@ export function Home({ isProfileTab = false }: { isProfileTab?: boolean }) {
 
         {/* Chips */}
         <div>
-          <h3 className="text-lg font-bold text-primary mb-4">{t('Popular searches', 'اقتراحات شائعة')}</h3>
+          <h3 className="text-lg font-bold text-primary dark:text-accent mb-4">{t('Popular searches', 'اقتراحات شائعة')}</h3>
           <div className="flex flex-wrap gap-2">
             {[
               { label: t('Student housing', 'سكن طلاب'), screen: 'Housing' as const },
@@ -366,7 +476,7 @@ export function Home({ isProfileTab = false }: { isProfileTab?: boolean }) {
               <button
                 key={chip.label}
                 onClick={() => navigate(chip.screen)}
-                className="px-4 py-2.5 bg-white border border-gray-200 rounded-full text-[13px] font-semibold text-gray-800 shadow-sm active:scale-95 transition-transform"
+                className="px-4 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-full text-[13px] font-semibold text-gray-800 dark:text-gray-200 shadow-sm active:scale-95 transition-transform"
               >
                 {chip.label}
               </button>
@@ -376,19 +486,19 @@ export function Home({ isProfileTab = false }: { isProfileTab?: boolean }) {
 
         {/* Categories */}
         <div>
-          <h3 className="text-lg font-bold text-primary mb-4">{t('Categories', 'التصنيفات')}</h3>
+          <h3 className="text-lg font-bold text-primary dark:text-accent mb-4">{t('Categories', 'التصنيفات')}</h3>
           <div className="flex gap-4">
             <motion.div
               whileTap={{ scale: 0.95 }}
               whileHover={{ y: -2 }}
-              className="flex-1 bg-primary rounded-2xl p-4 flex items-center justify-between shadow-md cursor-pointer"
+              className="flex-1 bg-primary dark:bg-accent rounded-2xl p-4 flex items-center justify-between shadow-md cursor-pointer"
               onClick={() => navigate('Housing')}
             >
-              <span className="font-bold text-white">{t('Housing', 'السكن')}</span>
+              <span className="font-bold text-white dark:text-primary">{t('Housing', 'السكن')}</span>
               <motion.div
                 animate={{ rotate: [0, 8, -8, 0] }}
                 transition={{ duration: 2.5, repeat: Infinity, repeatDelay: 3 }}
-                className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center text-white"
+                className="w-10 h-10 bg-white/20 dark:bg-primary/20 rounded-xl flex items-center justify-center text-white dark:text-accent"
               >
                 <HomeIcon size={20} />
               </motion.div>
@@ -396,14 +506,14 @@ export function Home({ isProfileTab = false }: { isProfileTab?: boolean }) {
             <motion.div
               whileTap={{ scale: 0.95 }}
               whileHover={{ y: -2 }}
-              className="flex-1 bg-white rounded-2xl p-4 flex items-center justify-between shadow-sm cursor-pointer hover:shadow-md transition-shadow border border-gray-100"
+              className="flex-1 bg-white dark:bg-gray-900 rounded-2xl p-4 flex items-center justify-between shadow-sm dark:shadow-md cursor-pointer hover:shadow-md transition-shadow border border-gray-100 dark:border-gray-800"
               onClick={() => navigate('PublicFacilities')}
             >
-              <span className="font-bold text-gray-800">{t('Facilities', 'المرافق')}</span>
+              <span className="font-bold text-gray-800 dark:text-white">{t('Facilities', 'المرافق')}</span>
               <motion.div
                 animate={{ scale: [1, 1.12, 1] }}
                 transition={{ duration: 2, repeat: Infinity, repeatDelay: 2 }}
-                className="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center text-gray-600"
+                className="w-10 h-10 bg-gray-100 dark:bg-gray-800 rounded-xl flex items-center justify-center text-gray-600 dark:text-gray-300"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10v12h16V10M2 10l10-8 10 8M10 22v-6h4v6"/></svg>
               </motion.div>
@@ -414,7 +524,7 @@ export function Home({ isProfileTab = false }: { isProfileTab?: boolean }) {
         {/* Activities */}
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-bold text-primary">{t('Explore', 'استكشف')} {displayCity}</h3>
+            <h3 className="text-lg font-bold text-primary dark:text-accent">{t('Explore', 'استكشف')} {displayCity}</h3>
             <span className="text-xs text-accent font-semibold">{currentActivities.length} {t('places', 'أماكن')}</span>
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -425,7 +535,7 @@ export function Home({ isProfileTab = false }: { isProfileTab?: boolean }) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.08, duration: 0.35 }}
                 whileTap={{ scale: 0.96 }}
-                className="bg-white rounded-[20px] overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.06)] cursor-pointer"
+                className="bg-white dark:bg-gray-900 rounded-[20px] overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-gray-950/20 border border-transparent dark:border-gray-800 cursor-pointer"
                 onClick={() => { setSelectedPlace(item); navigate('PlaceDetails'); }}
               >
                 <div className="w-full h-[110px] overflow-hidden relative">
@@ -437,7 +547,7 @@ export function Home({ isProfileTab = false }: { isProfileTab?: boolean }) {
                   </div>
                 </div>
                 <div className="p-3">
-                  <h4 className="font-bold text-[12px] text-gray-900 leading-tight line-clamp-2">
+                  <h4 className="font-bold text-[12px] text-gray-900 dark:text-white leading-tight line-clamp-2">
                     {language === 'arabic' ? item.titleAr : item.titleEn}
                   </h4>
                 </div>
@@ -454,22 +564,32 @@ export function Home({ isProfileTab = false }: { isProfileTab?: boolean }) {
 }
 
 export function Profile() {
-  const { user, replace, setUser, navigate, language, setLanguage } = useContext(AppContext);
+  const { user, replace, setUser, navigate, language, setLanguage, darkMode, toggleDarkMode } = useContext(AppContext);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const userName = user?.name || '';
   const userAvatar = user?.avatar || '';
   const userCity = user?.city || 'Tanta';
 
   const t = (en: string, ar: string) => language === 'arabic' ? ar : en;
+  const ArrowIcon = language === 'arabic' ? ChevronLeft : ChevronRight;
 
   return (
-    <div className="absolute inset-0 bg-background flex flex-col">
-      <div className="px-6 pt-12 pb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">{t('Profile', 'حسابي')}</h1>
-        <div className="flex items-center gap-3">
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col transition-colors">
+      <div className="px-6 pt-12 pb-6 flex items-center justify-between bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 shadow-sm transition-colors">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t('Profile', 'حسابي')}</h1>
+        <div className="flex items-center gap-2">
+          {/* Dark Mode toggle */}
+          <button 
+            onClick={toggleDarkMode}
+            className="flex items-center justify-center bg-white dark:bg-gray-800 p-2.5 rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-gray-100 dark:border-gray-700 text-primary dark:text-accent active:scale-95 transition-all cursor-pointer"
+          >
+            {darkMode ? <Sun size={16} className="text-yellow-500" /> : <Moon size={16} />}
+          </button>
+          
+          {/* Language toggle */}
           <button 
             onClick={() => setLanguage(language === 'english' ? 'arabic' : 'english')}
-            className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-gray-100 text-[13px] font-bold text-primary active:scale-95 transition-all"
+            className="flex items-center gap-1.5 bg-white dark:bg-gray-800 px-3 py-2 rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-gray-100 dark:border-gray-700 text-[13px] font-bold text-primary dark:text-accent active:scale-95 transition-all"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             {language === 'english' ? 'English' : 'عربي'}
@@ -478,15 +598,15 @@ export function Profile() {
       </div>
 
       <div className="flex-1 overflow-y-auto px-6 pb-28">
-        <div className="flex flex-col items-center mt-4 mb-8">
+        <div className="flex flex-col items-center mt-6 mb-8">
           <div
-            className="w-28 h-28 rounded-[32px] overflow-hidden shadow-lg border-4 border-white relative group cursor-pointer"
+            className="w-28 h-28 rounded-[32px] overflow-hidden shadow-lg border-4 border-white dark:border-gray-850 relative group cursor-pointer"
             onClick={() => navigate('EditProfile')}
           >
             {userAvatar ? (
               <img src={userAvatar} alt="Profile" className="w-full h-full object-cover" />
             ) : (
-              <div className="w-full h-full bg-primary flex items-center justify-center text-white text-4xl font-bold">
+              <div className="w-full h-full bg-primary dark:bg-accent flex items-center justify-center text-white dark:text-primary text-4xl font-bold">
                 {userName ? userName[0].toUpperCase() : '?'}
               </div>
             )}
@@ -495,64 +615,64 @@ export function Profile() {
             </div>
           </div>
           <div className="flex items-center gap-2 mt-4 cursor-pointer" onClick={() => navigate('EditProfile')}>
-            <h2 className="text-2xl font-bold text-gray-900">{userName}</h2>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-gray-400"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{userName}</h2>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-gray-400 dark:text-gray-500"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           </div>
-          <p className="text-gray-500">{userCity}, {t('Egypt', 'مصر')}</p>
+          <p className="text-gray-500 dark:text-gray-400">{userCity}, {t('Egypt', 'مصر')}</p>
         </div>
 
         <div className="flex flex-col gap-4">
           <div 
-            className="bg-white rounded-[24px] p-5 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:bg-gray-50 transition-colors active:scale-[0.98]"
+            className="bg-white dark:bg-gray-900 rounded-[24px] p-5 shadow-sm border border-gray-100 dark:border-gray-800 flex items-center justify-between cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors active:scale-[0.98]"
             onClick={() => navigate('PersonalData')}
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center">
+              <div className="w-12 h-12 bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center">
                 <User size={24} />
               </div>
-              <span className="font-semibold text-gray-800">{t('Personal Data', 'البيانات الشخصية')}</span>
+              <span className="font-semibold text-gray-800 dark:text-white">{t('Personal Data', 'البيانات الشخصية')}</span>
             </div>
-            <BackButton />
+            <ArrowIcon size={20} className="text-gray-400 dark:text-gray-500" />
           </div>
 
           <div 
-            className="bg-white rounded-[24px] p-5 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:bg-gray-50 transition-colors active:scale-[0.98]"
+            className="bg-white dark:bg-gray-900 rounded-[24px] p-5 shadow-sm border border-gray-100 dark:border-gray-800 flex items-center justify-between cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors active:scale-[0.98]"
             onClick={() => navigate('SavedHousing')}
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-green-50 text-green-600 rounded-full flex items-center justify-center">
+              <div className="w-12 h-12 bg-green-50 dark:bg-green-950/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center">
                 <HomeIcon size={24} />
               </div>
-              <span className="font-semibold text-gray-800">{t('My Saved Housing', 'سكناتي المحفوظة')}</span>
+              <span className="font-semibold text-gray-800 dark:text-white">{t('My Saved Housing', 'سكناتي المحفوظة')}</span>
             </div>
-            <BackButton />
+            <ArrowIcon size={20} className="text-gray-400 dark:text-gray-500" />
           </div>
 
           <div 
-            className="bg-white rounded-[24px] p-5 shadow-sm border border-gray-100 flex items-center justify-between cursor-pointer hover:bg-gray-50 transition-colors active:scale-[0.98]"
+            className="bg-white dark:bg-gray-900 rounded-[24px] p-5 shadow-sm border border-gray-100 dark:border-gray-800 flex items-center justify-between cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors active:scale-[0.98]"
             onClick={() => navigate('ChooseCity')}
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center">
+              <div className="w-12 h-12 bg-purple-50 dark:bg-purple-950/30 text-purple-600 dark:text-purple-400 rounded-full flex items-center justify-center">
                 <MapPin size={24} />
               </div>
-              <span className="font-semibold text-gray-800">{t('Change City', 'تغيير المدينة')}</span>
+              <span className="font-semibold text-gray-800 dark:text-white">{t('Change City', 'تغيير المدينة')}</span>
             </div>
-            <BackButton />
+            <ArrowIcon size={20} className="text-gray-400 dark:text-gray-500" />
           </div>
 
           <div className="mt-6 flex justify-center">
             {showLogoutConfirm ? (
-              <div className="bg-red-50 w-full p-4 rounded-2xl border border-red-100 flex flex-col items-center animate-in fade-in zoom-in-95 duration-200">
-                <p className="text-red-600 font-medium mb-3">{t('Do you want to log out?', 'هل تريد تسجيل الخروج؟')}</p>
+              <div className="bg-red-50 dark:bg-red-950/20 w-full p-4 rounded-2xl border border-red-100 dark:border-red-950 flex flex-col items-center animate-in fade-in zoom-in-95 duration-200">
+                <p className="text-red-600 dark:text-red-400 font-medium mb-3">{t('Do you want to log out?', 'هل تريد تسجيل الخروج؟')}</p>
                 <div className="flex gap-4 w-full">
-                  <button className="flex-1 py-2 bg-white rounded-xl text-gray-700 font-semibold shadow-sm" onClick={() => setShowLogoutConfirm(false)}>{t('No', 'لا')}</button>
-                  <button className="flex-1 py-2 bg-red-500 rounded-xl text-white font-semibold shadow-sm shadow-red-200" onClick={() => { setUser(null); replace('Welcome'); }}>{t('Yes', 'نعم')}</button>
+                  <button className="flex-1 py-2 bg-white dark:bg-gray-800 rounded-xl text-gray-700 dark:text-gray-300 font-semibold shadow-sm border border-gray-100 dark:border-gray-800" onClick={() => setShowLogoutConfirm(false)}>{t('No', 'لا')}</button>
+                  <button className="flex-1 py-2 bg-red-500 rounded-xl text-white font-semibold shadow-sm shadow-red-200 dark:shadow-none" onClick={() => { setUser(null); replace('Welcome'); }}>{t('Yes', 'نعم')}</button>
                 </div>
               </div>
             ) : (
               <button 
-                className="text-red-500 font-bold py-3 px-6 hover:bg-red-50 rounded-full transition-colors"
+                className="text-red-500 font-bold py-3 px-6 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-full transition-colors"
                 onClick={() => setShowLogoutConfirm(true)}
               >
                 {t('Log out', 'تسجيل الخروج')}
@@ -569,21 +689,18 @@ export function Profile() {
 }
 
 export function Housing() {
-  const { user, language, navigate, setSelectedHousing } = useContext(AppContext);
+  const { user, language, navigate, setSelectedHousing, housingListings, savedListings, toggleSaveListing } = useContext(AppContext);
   const userCity = user?.city || 'Tanta';
   const [activeFilter, setActiveFilter] = useState('All');
-  const [saved, setSaved] = useState<Set<number>>(new Set());
   
-  const t = (en: string, ar: string) => language === 'arabic' ? ar : en;
+  // Advanced Filter Sheet States
+  const [showFilters, setShowFilters] = useState(false);
+  const [filterPrice, setFilterPrice] = useState<'All' | 'Low' | 'Mid' | 'High' | 'Premium'>('All');
+  const [filterBeds, setFilterBeds] = useState<number | 'All'>('All');
+  const [filterBaths, setFilterBaths] = useState<number | 'All'>('All');
+  const [sortBy, setSortBy] = useState<'default' | 'priceAsc' | 'priceDesc'>('default');
 
-  const toggleSave = (e: React.MouseEvent, idx: number) => {
-    e.stopPropagation();
-    setSaved(prev => {
-      const next = new Set(prev);
-      next.has(idx) ? next.delete(idx) : next.add(idx);
-      return next;
-    });
-  };
+  const t = (en: string, ar: string) => language === 'arabic' ? ar : en;
 
   const filters = [
     { id: 'All', title: t('All', 'الكل') },
@@ -598,141 +715,331 @@ export function Housing() {
     'Alexandria': 'الإسكندرية', 'El mansoura': 'المنصورة'
   };
 
-  const propertiesData: Record<string, any[]> = {
-    'Tanta': [
-      { title: t('Modern Studio Apartment', 'شقة استوديو حديثة'), location: t('Saied street, Tanta', 'شارع سعيد، طنطا'), price: t('EGP 3,000', '٣,٠٠٠ ج.م'), beds: 1, baths: 1, type: 'Apartment', img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80' },
-      { title: t('Shared Room for Students', 'غرفة مشتركة للطلاب'), location: t('Moheb, Tanta', 'محب، طنطا'), price: t('EGP 800', '٨٠٠ ج.م'), beds: 2, baths: 1, type: 'Shared', img: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80' },
-      { title: t('Cozy Single Room', 'غرفة مفردة مريحة'), location: t('Galaa, Tanta', 'الجلاء، طنطا'), price: t('EGP 1,200', '١,٢٠٠ ج.م'), beds: 1, baths: 1, type: 'Room', img: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=600&q=80' },
-      { title: t('Luxury Male Housing', 'سكن شباب فاخر'), location: t('Nadi, Tanta', 'النادي، طنطا'), price: t('EGP 1,500', '١,٥٠٠ ج.م'), beds: 3, baths: 2, type: 'Shared', img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&q=80' },
-    ],
-    'Cairo': [
-      { title: t('Downtown Apartment', 'شقة في وسط البلد'), location: t('Tahrir Sq, Cairo', 'ميدان التحرير، القاهرة'), price: t('EGP 6,000', '٦,٠٠٠ ج.م'), beds: 2, baths: 1, type: 'Apartment', img: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80' },
-      { title: t('Shared Room', 'غرفة مشتركة'), location: t('Dokki, Cairo', 'الدقي، القاهرة'), price: t('EGP 1,500', '١,٥٠٠ ج.م'), beds: 2, baths: 1, type: 'Shared', img: 'https://images.unsplash.com/photo-1554995207-c18c203602cb?w=600&q=80' },
-      { title: t('Single Room in Villa', 'غرفة مفردة في فيلا'), location: t('Maadi, Cairo', 'المعادي، القاهرة'), price: t('EGP 2,500', '٢,٥٠٠ ج.م'), beds: 1, baths: 1, type: 'Room', img: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=600&q=80' },
-    ],
-    'Alexandria': [
-      { title: t('Sea View Apartment', 'شقة تطل على البحر'), location: t('San Stefano, Alexandria', 'سان ستيفانو، الإسكندرية'), price: t('EGP 7,000', '٧,٠٠٠ ج.م'), beds: 3, baths: 2, type: 'Apartment', img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80' },
-      { title: t('Student Shared Room', 'غرفة طلاب مشتركة'), location: t('Azarita, Alexandria', 'الأزاريطة، الإسكندرية'), price: t('EGP 1,000', '١,٠٠٠ ج.م'), beds: 2, baths: 1, type: 'Shared', img: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80' },
-    ],
-    'El mansoura': [
-      { title: t('Cozy Apartment', 'شقة مريحة'), location: t('Gomhouriya St, Mansoura', 'شارع الجمهورية، المنصورة'), price: t('EGP 4,000', '٤,٠٠٠ ج.م'), beds: 2, baths: 1, type: 'Apartment', img: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80' },
-      { title: t('Student Room', 'غرفة طلاب'), location: t('Hay El Gamaa, Mansoura', 'حي الجامعة، المنصورة'), price: t('EGP 900', '٩٠٠ ج.م'), beds: 1, baths: 1, type: 'Room', img: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=600&q=80' },
-    ]
+  // Helper to extract numeric price value
+  const parsePrice = (priceStr: string) => {
+    const clean = priceStr.replace(/[^\d]/g, '');
+    return parseInt(clean, 10) || 0;
   };
 
-  const properties = propertiesData[userCity] || propertiesData['Tanta'];
-  const filteredProperties = properties.map((p, i) => ({ ...p, _idx: i })).filter(p => activeFilter === 'All' || p.type === activeFilter);
+  // Load from context state instead of static presets
+  const properties = housingListings.filter(p => p.city?.toLowerCase() === userCity.toLowerCase());
+
+  // Filter & Sort Pipeline
+  let filteredProperties = properties.map((p, i) => ({ ...p, _idx: i }));
+
+  // Type filter
+  if (activeFilter !== 'All') {
+    filteredProperties = filteredProperties.filter(p => p.type === activeFilter);
+  }
+
+  // Price range filter
+  if (filterPrice !== 'All') {
+    filteredProperties = filteredProperties.filter(p => {
+      const priceVal = parsePrice(p.price);
+      if (filterPrice === 'Low') return priceVal < 1500;
+      if (filterPrice === 'Mid') return priceVal >= 1500 && priceVal <= 3000;
+      if (filterPrice === 'High') return priceVal > 3000 && priceVal <= 6000;
+      if (filterPrice === 'Premium') return priceVal > 6000;
+      return true;
+    });
+  }
+
+  // Beds filter
+  if (filterBeds !== 'All') {
+    filteredProperties = filteredProperties.filter(p => p.beds === filterBeds);
+  }
+
+  // Baths filter
+  if (filterBaths !== 'All') {
+    filteredProperties = filteredProperties.filter(p => p.baths === filterBaths);
+  }
+
+  // Sorting
+  if (sortBy === 'priceAsc') {
+    filteredProperties.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+  } else if (sortBy === 'priceDesc') {
+    filteredProperties.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
+  }
+
   const displayCity = language === 'arabic' ? (translatedCities[userCity] || userCity) : userCity;
 
   return (
-    <div className="absolute inset-0 bg-background flex flex-col">
-      <div className="flex items-center gap-4 px-6 pt-12 pb-4 bg-white shadow-sm z-20">
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col transition-colors">
+      {/* Header */}
+      <div className="flex items-center gap-4 px-6 pt-12 pb-4 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 shadow-sm z-20 transition-colors">
         <BackButton />
         <div>
-          <h1 className="text-xl font-bold text-gray-900">{t('Housing', 'السكن')}</h1>
-          <p className="text-sm text-gray-500">{displayCity}</p>
+          <h1 className="text-xl font-bold text-gray-900 dark:text-white">{t('Housing', 'السكن')}</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400">{displayCity}</p>
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto pb-8">
-        {/* Filters */}
-        <div className="flex gap-2 px-6 py-5 overflow-x-auto no-scrollbar">
+        {/* Filters and Search Triggers */}
+        <div className="flex gap-2 px-6 py-5 overflow-x-auto no-scrollbar items-center">
+          {/* Advanced Filter Sheet Toggle */}
+          <button
+            onClick={() => setShowFilters(true)}
+            className={`px-4 py-2.5 rounded-full text-[13px] font-bold flex items-center gap-1.5 transition-all shadow-sm shrink-0 border bg-accent/10 dark:bg-accent/20 text-primary dark:text-accent border-accent/20 active:scale-95 cursor-pointer`}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            {t('Filters', 'تصفية')}
+            {(filterPrice !== 'All' || filterBeds !== 'All' || filterBaths !== 'All' || sortBy !== 'default') && (
+              <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+            )}
+          </button>
+
           {filters.map(filter => (
             <button
               key={filter.id}
               onClick={() => setActiveFilter(filter.id)}
-              className={`px-5 py-2.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all shadow-sm ${activeFilter === filter.id ? 'bg-primary text-white' : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'}`}
+              className={`px-5 py-2.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all shadow-sm ${activeFilter === filter.id ? 'bg-primary dark:bg-accent text-white dark:text-primary' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-850 border border-gray-200 dark:border-gray-800'}`}
             >
               {filter.title}
             </button>
           ))}
         </div>
 
-        {/* List */}
+        {/* Listings Feed container */}
         <div className="flex flex-col gap-5 px-6">
-          {filteredProperties.map((prop, listIdx) => (
-            <motion.div
-              key={prop._idx}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: listIdx * 0.07 }}
-              whileTap={{ scale: 0.985 }}
-              className="bg-white rounded-[24px] p-3 shadow-sm border border-gray-100 cursor-pointer group"
-              onClick={() => {
-                setSelectedHousing({
-                  title: prop.title,
-                  titleAr: prop.title,
-                  location: prop.location,
-                  locationAr: prop.location,
-                  price: prop.price,
-                  priceAr: prop.price,
-                  beds: prop.beds,
-                  baths: prop.baths,
-                  type: prop.type,
-                  img: prop.img,
-                  ownerName: 'Mohamed Hassan',
-                  ownerAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80',
-                  descriptionEn: 'A comfortable and well-maintained unit in a prime location. Fully furnished with modern amenities including air conditioning, washing machine, and high-speed internet. Close to public transport and supermarkets.',
-                  descriptionAr: 'وحدة مريحة ومُعتنى بها في موقع متميز. مفروشة بالكامل بمرافق حديثة تشمل تكييف وغسالة وإنترنت عالي السرعة. قريبة من وسائل المواصلات والسوبر ماركت.',
-                  mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(prop.location)}`
-                });
-                navigate('HousingDetails');
-              }}
-            >
-              <div className="w-full h-[180px] rounded-[16px] overflow-hidden relative mb-4">
-                <img src={prop.img} alt={prop.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div className={`absolute top-3 ${language === 'arabic' ? 'left-3' : 'right-3'} bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full text-sm font-bold text-primary shadow-sm`}>
-                  {prop.price} <span className="text-[10px] text-gray-500 font-medium">{t('/ month', '/ شهر')}</span>
-                </div>
-                {/* Working heart toggle */}
-                <button
-                  onClick={(e) => toggleSave(e, prop._idx)}
-                  className={`absolute top-3 ${language === 'arabic' ? 'right-3' : 'left-3'} bg-white/90 backdrop-blur-md p-2 rounded-full transition-all shadow-sm active:scale-90`}
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24"
-                    fill={saved.has(prop._idx) ? '#ef4444' : 'none'}
-                    stroke={saved.has(prop._idx) ? '#ef4444' : 'currentColor'}
-                    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-                    className={saved.has(prop._idx) ? '' : 'text-gray-400'}
-                  >
-                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                  </svg>
-                </button>
-              </div>
-              <div className="px-2 pb-2">
-                <h3 className="text-[17px] font-bold text-gray-900 leading-tight mb-1.5">{prop.title}</h3>
-                <div className="flex items-center gap-1.5 text-gray-500 mb-4">
-                  <MapPin size={14} className="text-accent" />
-                  <span className="text-sm font-medium">{prop.location}</span>
-                </div>
-                <div className="flex items-center gap-5 border-t border-gray-100 pt-3.5">
-                  <div className="flex items-center gap-2 text-gray-600">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
-                    <span className="text-sm font-medium">{prop.beds} {t('Bed', 'سرير')}</span>
+          {/* Post Listing Promo Banner card */}
+          <motion.div
+            whileHover={{ scale: 1.015 }}
+            whileTap={{ scale: 0.985 }}
+            onClick={() => navigate('AddListing')}
+            className="bg-gradient-to-r from-primary via-primary/95 to-accent dark:from-gray-900 dark:to-accent/35 rounded-3xl p-5 shadow-lg border border-transparent dark:border-gray-800 cursor-pointer flex justify-between items-center relative overflow-hidden"
+          >
+            <div className="z-10 flex-1 pl-2">
+              <h3 className="font-bold text-white text-[16px] mb-1">{t('Post your listing!', 'أضف إعلان سكنك الآن!')}</h3>
+              <p className="text-white/80 dark:text-gray-300 text-xs">{t('Do you have a vacant room or house? Rent it out.', 'هل تملك سكنًا شاغرًا أو تبحث عن شريك؟ اعرضه هنا.')}</p>
+            </div>
+            <div className="w-12 h-12 bg-white/20 dark:bg-accent/25 rounded-2xl flex items-center justify-center text-white shrink-0 shadow-inner">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+          </motion.div>
+
+          {/* List of properties */}
+          {filteredProperties.map((prop, listIdx) => {
+            const isCustom = !prop.ownerAvatar?.includes('unsplash.com') && prop.ownerName !== 'Mohamed Hassan';
+            return (
+              <motion.div
+                key={prop._idx}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: Math.min(listIdx * 0.05, 0.3) }}
+                whileTap={{ scale: 0.985 }}
+                className="bg-white dark:bg-gray-900 rounded-[24px] p-3 shadow-sm border border-gray-100 dark:border-gray-800 cursor-pointer group transition-colors relative"
+                onClick={() => {
+                  setSelectedHousing({
+                    title: prop.title,
+                    titleAr: prop.titleAr || prop.title,
+                    location: prop.location,
+                    locationAr: prop.locationAr || prop.location,
+                    price: prop.price,
+                    priceAr: prop.priceAr || prop.price,
+                    beds: prop.beds,
+                    baths: prop.baths,
+                    type: prop.type,
+                    img: prop.img,
+                    ownerName: prop.ownerName || 'Mohamed Hassan',
+                    ownerAvatar: prop.ownerAvatar || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80',
+                    descriptionEn: prop.descriptionEn || 'A comfortable and well-maintained unit in a prime location. Fully furnished with modern amenities including air conditioning, washing machine, and high-speed internet. Close to public transport and supermarkets.',
+                    descriptionAr: prop.descriptionAr || 'وحدة مريحة ومُعتنى بها في موقع متميز. مفروشة بالكامل بمرافق حديثة تشمل تكييف وغسالة وإنترنت عالي السرعة. قريبة من وسائل المواصلات والسوبر ماركت.',
+                    mapUrl: prop.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(prop.location)}`
+                  });
+                  navigate('HousingDetails');
+                }}
+              >
+                <div className="w-full h-[180px] rounded-[16px] overflow-hidden relative mb-4">
+                  <img src={prop.img} alt={prop.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  
+                  <div className={`absolute top-3 ${language === 'arabic' ? 'left-3' : 'right-3'} bg-white/95 dark:bg-gray-900/95 backdrop-blur-md px-3 py-1.5 rounded-full text-sm font-bold text-primary dark:text-accent shadow-sm`}>
+                    {language === 'arabic' ? prop.priceAr : prop.price} <span className="text-[10px] text-gray-500 dark:text-gray-400 font-medium">{t('/ month', '/ شهر')}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-600">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="10" y1="5" x2="8" y2="7"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="7" y1="19" x2="7" y2="21"/><line x1="17" y1="19" x2="17" y2="21"/></svg>
-                    <span className="text-sm font-medium">{prop.baths} {t('Bath', 'حمام')}</span>
-                  </div>
+
+                  {/* CUSTOM NEW TAG BADGE */}
+                  {isCustom && (
+                    <span className="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                      {t('NEW', 'جديد')}
+                    </span>
+                  )}
+
+                  {/* Heart save toggle */}
                   <button
-                    className="ml-auto bg-primary text-white text-xs font-bold px-4 py-2 rounded-full active:scale-95 transition-transform"
-                    onClick={(e) => { e.stopPropagation(); navigate('ChatList'); }}
+                    onClick={(e) => { e.stopPropagation(); toggleSaveListing(prop); }}
+                    className={`absolute top-3 ${language === 'arabic' ? 'right-3' : 'left-3'} bg-white/90 dark:bg-gray-800/90 backdrop-blur-md p-2 rounded-full transition-all shadow-sm active:scale-90`}
                   >
-                    {t('Contact', 'تواصل')}
+                    <svg width="18" height="18" viewBox="0 0 24 24"
+                      fill={savedListings.some(item => item.title === prop.title && item.location === prop.location) ? '#E86A58' : 'none'}
+                      stroke={savedListings.some(item => item.title === prop.title && item.location === prop.location) ? '#E86A58' : 'currentColor'}
+                      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+                      className={savedListings.some(item => item.title === prop.title && item.location === prop.location) ? '' : 'text-gray-400 dark:text-gray-500'}
+                    >
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
                   </button>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+                <div className="px-2 pb-2">
+                  <h3 className="text-[17px] font-bold text-gray-900 dark:text-white leading-tight mb-1.5">{language === 'arabic' ? prop.titleAr : prop.title}</h3>
+                  <div className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 mb-4">
+                    <MapPin size={14} className="text-accent" />
+                    <span className="text-sm font-medium">{language === 'arabic' ? prop.locationAr : prop.location}</span>
+                  </div>
+                  <div className="flex items-center gap-5 border-t border-gray-100 dark:border-gray-800 pt-3.5">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+                      <span className="text-sm font-medium">{prop.beds} {t('Bed', 'سرير')}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="10" y1="5" x2="8" y2="7"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="7" y1="19" x2="7" y2="21"/><line x1="17" y1="19" x2="17" y2="21"/></svg>
+                      <span className="text-sm font-medium">{prop.baths} {t('Bath', 'حمام')}</span>
+                    </div>
+                    <button
+                      className="ml-auto bg-primary dark:bg-accent text-white dark:text-primary text-xs font-bold px-4 py-2 rounded-full active:scale-95 transition-transform"
+                      onClick={(e) => { e.stopPropagation(); navigate('ChatList'); }}
+                    >
+                      {t('Contact', 'تواصل')}
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
 
           {filteredProperties.length === 0 && (
-            <div className="text-center text-gray-500 py-16">
+            <div className="text-center text-gray-500 dark:text-gray-400 py-16">
               <div className="text-5xl mb-4">🏠</div>
-              <p className="font-semibold">{language === 'arabic' ? `لا يوجد ${filters.find(f => f.id === activeFilter)?.title} في ${displayCity}` : `No ${activeFilter.toLowerCase()} found in ${userCity}`}</p>
+              <p className="font-semibold">{language === 'arabic' ? `لا توجد نتائج مطابقة لخيارات التصفية` : `No properties match the selected filters`}</p>
             </div>
           )}
         </div>
       </div>
+
+      {/* Advanced Filter Modal Sheet */}
+      <AnimatePresence>
+        {showFilters && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowFilters(false)}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm z-40"
+            />
+            {/* Bottom Sheet */}
+            <motion.div
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", damping: 25, stiffness: 220 }}
+              className="absolute bottom-0 left-0 right-0 max-h-[85%] bg-white dark:bg-gray-900 rounded-t-[32px] z-50 px-6 pt-5 pb-8 flex flex-col shadow-2xl border-t border-transparent dark:border-gray-800 overflow-y-auto"
+            >
+              {/* Notch */}
+              <div className="w-12 h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full mx-auto mb-6 shrink-0" />
+              
+              <div className="flex justify-between items-center mb-6 shrink-0">
+                <h2 className="text-xl font-bold text-gray-900 dark:text-white">{t('Filter & Sort', 'تصفية وترتيب')}</h2>
+                <button 
+                  onClick={() => {
+                    setFilterPrice('All');
+                    setFilterBeds('All');
+                    setFilterBaths('All');
+                    setSortBy('default');
+                  }}
+                  className="text-xs font-bold text-red-500 hover:text-red-600 active:scale-95 transition-transform"
+                >
+                  {t('Reset All', 'إعادة ضبط')}
+                </button>
+              </div>
+              
+              <div className="flex flex-col gap-6 flex-1">
+                {/* Price Range Selection */}
+                <div>
+                  <h3 className="text-[15px] font-bold text-primary dark:text-accent mb-3">{t('Budget Range (EGP)', 'نطاق الإيجار الشهري')}</h3>
+                  <div className="grid grid-cols-2 gap-2">
+                    {[
+                      { id: 'All', title: t('Any Budget', 'أي سعر') },
+                      { id: 'Low', title: t('Under 1,500 EGP', 'أقل من ١,٥٠٠ ج.م') },
+                      { id: 'Mid', title: t('1,500 - 3,000 EGP', '١,٥٠٠ - ٣,٠٠٠ ج.م') },
+                      { id: 'High', title: t('3,000 - 6,000 EGP', '٣,٠٠٠ - ٦,٠٠٠ ج.م') },
+                      { id: 'Premium', title: t('6,000 EGP+', 'أكثر من ٦,٠٠٠ ج.م') }
+                    ].map(pOpt => (
+                      <button
+                        key={pOpt.id}
+                        onClick={() => setFilterPrice(pOpt.id as any)}
+                        className={`py-3 px-2 rounded-2xl text-xs font-bold border transition-all text-center ${filterPrice === pOpt.id ? 'bg-primary dark:bg-accent text-white dark:text-primary border-primary dark:border-accent shadow-sm' : 'bg-gray-50 dark:bg-gray-850 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-100 dark:border-gray-800'}`}
+                      >
+                        {pOpt.title}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                
+                {/* Beds Counter */}
+                <div>
+                  <h3 className="text-[15px] font-bold text-primary dark:text-accent mb-3">{t('Beds Count', 'عدد السرائر')}</h3>
+                  <div className="flex gap-2">
+                    {['All', 1, 2, 3].map(val => (
+                      <button
+                        key={val}
+                        onClick={() => setFilterBeds(val as any)}
+                        className={`flex-1 py-3.5 rounded-2xl text-sm font-bold border transition-all ${filterBeds === val ? 'bg-primary dark:bg-accent text-white dark:text-primary border-primary dark:border-accent' : 'bg-gray-50 dark:bg-gray-850 text-gray-700 dark:text-gray-300 border-gray-100 dark:border-gray-800'}`}
+                      >
+                        {val === 'All' ? t('Any', 'الكل') : `${val} ${t('Bed', 'سرير')}`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Baths Counter */}
+                <div>
+                  <h3 className="text-[15px] font-bold text-primary dark:text-accent mb-3">{t('Baths Count', 'عدد الحمامات')}</h3>
+                  <div className="flex gap-2">
+                    {['All', 1, 2].map(val => (
+                      <button
+                        key={val}
+                        onClick={() => setFilterBaths(val as any)}
+                        className={`flex-1 py-3.5 rounded-2xl text-sm font-bold border transition-all ${filterBaths === val ? 'bg-primary dark:bg-accent text-white dark:text-primary border-primary dark:border-accent' : 'bg-gray-50 dark:bg-gray-850 text-gray-700 dark:text-gray-300 border-gray-100 dark:border-gray-800'}`}
+                      >
+                        {val === 'All' ? t('Any', 'الكل') : `${val} ${t('Bath', 'حمام')}`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Sort Options */}
+                <div>
+                  <h3 className="text-[15px] font-bold text-primary dark:text-accent mb-3">{t('Sort Listings By', 'ترتيب العروض حسب')}</h3>
+                  <div className="flex flex-col gap-2">
+                    {[
+                      { id: 'default', title: t('Recommended', 'المقترح') },
+                      { id: 'priceAsc', title: t('Price: Low to High', 'السعر: من الأقل للأعلى') },
+                      { id: 'priceDesc', title: t('Price: High to Low', 'السعر: من الأعلى للأقل') }
+                    ].map(opt => (
+                      <button
+                        key={opt.id}
+                        onClick={() => setSortBy(opt.id as any)}
+                        className={`py-3.5 px-4 rounded-2xl text-sm font-bold border transition-all text-right flex items-center justify-between ${sortBy === opt.id ? 'bg-primary dark:bg-accent text-white dark:text-primary border-primary dark:border-accent' : 'bg-gray-50 dark:bg-gray-850 text-gray-700 dark:text-gray-300 border-gray-100 dark:border-gray-800'}`}
+                      >
+                        <span>{opt.title}</span>
+                        {sortBy === opt.id && (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              
+              {/* CTA Button */}
+              <div className="mt-8 shrink-0">
+                <AppButton onPress={() => setShowFilters(false)}>{t('Apply Filters', 'تطبيق التصفية')}</AppButton>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -922,14 +1229,14 @@ export function PublicFacilities() {
   const activeTabInfo = tabs.find(t => t.id === activeTab)!;
 
   return (
-    <div className="absolute inset-0 bg-background flex flex-col">
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col transition-colors">
       {/* Header */}
-      <div className="px-6 pt-12 pb-5 bg-white shadow-sm z-20">
+      <div className="px-6 pt-12 pb-5 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 shadow-sm z-20 transition-colors">
         <div className="flex items-center gap-4 mb-4">
           <BackButton />
           <div>
-            <h1 className="text-xl font-bold text-gray-900">{t('Public Facilities', 'المرافق العامة')}</h1>
-            <p className="text-sm text-gray-500 flex items-center gap-1"><MapPin size={12}/>{displayCity}</p>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white">{t('Public Facilities', 'المرافق العامة')}</h1>
+            <p className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1"><MapPin size={12}/>{displayCity}</p>
           </div>
         </div>
         {/* Colored tab pills */}
@@ -938,7 +1245,7 @@ export function PublicFacilities() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 py-2.5 rounded-2xl text-[13px] font-bold transition-all flex flex-col items-center gap-1 ${activeTab === tab.id ? `${tab.color} text-white shadow-md` : `${tab.lightColor} ${tab.textColor}`}`}
+              className={`flex-1 py-2.5 rounded-2xl text-[13px] font-bold transition-all flex flex-col items-center gap-1 ${activeTab === tab.id ? `${tab.color} text-white shadow-md` : `${tab.lightColor} dark:bg-gray-800/80 ${tab.textColor}`}`}
             >
               <span>{tab.icon}</span>
               <span>{tab.title}</span>
@@ -955,7 +1262,7 @@ export function PublicFacilities() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.06 }}
-              className="bg-white rounded-[20px] overflow-hidden shadow-sm border border-gray-100 cursor-pointer active:scale-[0.98] transition-transform"
+              className="bg-white dark:bg-gray-900 rounded-[20px] overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 cursor-pointer active:scale-[0.98] transition-transform"
               onClick={() => { setSelectedFacility(facility); navigate('FacilityDetails'); }}
             >
               {/* Image */}
@@ -975,17 +1282,17 @@ export function PublicFacilities() {
               {/* Info */}
               <div className="p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-[15px] font-bold text-gray-900 leading-tight flex-1">
+                  <h3 className="text-[15px] font-bold text-gray-900 dark:text-white leading-tight flex-1">
                     {language === 'arabic' ? facility.nameAr : facility.nameEn}
                   </h3>
-                  <ChevronRight size={18} className="text-gray-400 shrink-0 mt-0.5"/>
+                  <ChevronRight size={18} className="text-gray-400 dark:text-gray-500 shrink-0 mt-0.5"/>
                 </div>
-                <div className="flex items-center gap-1.5 text-gray-500 text-sm mt-1.5">
+                <div className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 text-sm mt-1.5">
                   <MapPin size={13} className="text-accent shrink-0"/>
                   <span>{language === 'arabic' ? facility.addressAr : facility.addressEn}</span>
                 </div>
                 {facility.phone && (
-                  <div className="flex items-center gap-1.5 text-gray-500 text-sm mt-1">
+                  <div className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 text-sm mt-1">
                     <Phone size={13} className="text-accent shrink-0"/>
                     <span>{facility.phone}</span>
                   </div>
@@ -995,7 +1302,7 @@ export function PublicFacilities() {
           ))}
 
           {filtered.length === 0 && (
-            <div className="text-center text-gray-500 py-16">
+            <div className="text-center text-gray-500 dark:text-gray-400 py-16">
               <div className="text-5xl mb-4">🔍</div>
               <p className="font-semibold">{language === 'arabic' ? `لا يوجد ${activeTabInfo.title} في ${displayCity}` : `No ${activeTab.toLowerCase()} found in ${userCity}`}</p>
             </div>
@@ -1028,18 +1335,18 @@ export function FacilityDetails() {
   const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(language === 'arabic' ? f.nameAr : f.nameEn)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
 
   return (
-    <div className="absolute inset-0 bg-background flex flex-col overflow-y-auto">
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col overflow-y-auto transition-colors">
       {/* Hero Image */}
       <div className="relative w-full h-64 shrink-0">
         <img src={f.img} alt={f.nameEn} className="w-full h-full object-cover"/>
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"/>
         {/* Back button */}
         <div
-          className={`absolute top-12 ${language === 'arabic' ? 'right-4' : 'left-4'} bg-white/80 backdrop-blur-md rounded-full flex items-center px-3 py-1.5 gap-1 cursor-pointer shadow-md active:scale-95 transition-transform`}
+          className={`absolute top-12 ${language === 'arabic' ? 'right-4' : 'left-4'} bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-full flex items-center px-3 py-1.5 gap-1 cursor-pointer shadow-md active:scale-95 transition-transform`}
           onClick={goBack}
         >
           <BackButton />
-          <span className="text-sm font-semibold text-gray-800 -ml-1">{t('Back', 'رجوع')}</span>
+          <span className="text-sm font-semibold text-gray-800 dark:text-gray-200 -ml-1">{t('Back', 'رجوع')}</span>
         </div>
         {/* Category badge */}
         <div className={`absolute bottom-4 ${language === 'arabic' ? 'right-4' : 'left-4'} ${col.bg} text-white text-xs font-bold px-3 py-1.5 rounded-full`}>
@@ -1048,27 +1355,27 @@ export function FacilityDetails() {
       </div>
 
       {/* Content */}
-      <div className="flex-1 bg-white rounded-t-3xl -mt-5 z-10 px-6 pt-6 pb-10 shadow-[0_-8px_30px_rgba(0,0,0,0.10)]">
+      <div className="flex-1 bg-white dark:bg-gray-900 rounded-t-3xl -mt-5 z-10 px-6 pt-6 pb-10 shadow-[0_-8px_30px_rgba(0,0,0,0.10)] dark:shadow-[0_-8px_30px_rgba(0,0,0,0.40)] border-t border-transparent dark:border-gray-800">
         {/* Name + Rating */}
         <div className="flex items-start justify-between gap-3 mb-3">
-          <h1 className="text-2xl font-bold text-gray-900 leading-tight flex-1">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white leading-tight flex-1">
             {language === 'arabic' ? f.nameAr : f.nameEn}
           </h1>
-          <div className={`flex items-center gap-1.5 ${col.light} ${col.text} px-3 py-1.5 rounded-xl shrink-0`}>
+          <div className={`flex items-center gap-1.5 ${col.light} dark:bg-gray-850 ${col.text} dark:text-accent px-3 py-1.5 rounded-xl shrink-0`}>
             <Star size={14} fill="currentColor"/>
             <span className="font-bold text-sm">{f.rating}</span>
           </div>
         </div>
 
         {/* Address */}
-        <div className="flex items-center gap-2 text-gray-500 mb-2">
+        <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 mb-2">
           <MapPin size={15} className="text-accent shrink-0"/>
           <span className="text-sm">{language === 'arabic' ? f.addressAr : f.addressEn}</span>
         </div>
 
         {/* Phone */}
         {f.phone && (
-          <a href={`tel:${f.phone}`} className="flex items-center gap-2 text-gray-500 mb-5">
+          <a href={`tel:${f.phone}`} className="flex items-center gap-2 text-gray-500 dark:text-gray-400 mb-5">
             <Phone size={15} className="text-accent shrink-0"/>
             <span className="text-sm">{f.phone}</span>
           </a>
@@ -1085,7 +1392,7 @@ export function FacilityDetails() {
           </a>
           <button
             onClick={() => window.open(f.mapUrl, '_blank')}
-            className="flex-1 bg-gray-100 text-gray-800 rounded-2xl py-3 flex items-center justify-center gap-2 font-semibold text-sm active:scale-95 transition-transform"
+            className="flex-1 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-2xl py-3 flex items-center justify-center gap-2 font-semibold text-sm active:scale-95 transition-transform border border-transparent dark:border-gray-750"
           >
             <MapPin size={16}/>
             {t('Directions', 'الاتجاهات')}
@@ -1093,14 +1400,14 @@ export function FacilityDetails() {
         </div>
 
         {/* About */}
-        <h3 className="text-lg font-bold text-primary mb-2">{t('About', 'عن المكان')}</h3>
-        <p className="text-gray-600 leading-relaxed text-[15px] mb-6">
+        <h3 className="text-lg font-bold text-primary dark:text-accent mb-2">{t('About', 'عن المكان')}</h3>
+        <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-[15px] mb-6">
           {language === 'arabic' ? f.descriptionAr : f.descriptionEn}
         </p>
 
         {/* Map */}
-        <h3 className="text-lg font-bold text-primary mb-3">{t('Location', 'الموقع')}</h3>
-        <div className="w-full h-48 rounded-[20px] overflow-hidden shadow-sm border border-gray-100 mb-4">
+        <h3 className="text-lg font-bold text-primary dark:text-accent mb-3">{t('Location', 'الموقع')}</h3>
+        <div className="w-full h-48 rounded-[20px] overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 mb-4">
           <iframe
             src={mapSrc}
             width="100%" height="100%"
@@ -1127,26 +1434,31 @@ export function PersonalData() {
   };
   const displayCity = language === 'arabic' ? (translatedCities[userCity] || userCity) : userCity;
 
+  const displayEmail = user?.email || (user?.authMethod === 'google' ? `${userName.toLowerCase().replace(/\s+/g, '')}@gmail.com` : 'user@example.com');
+  const displayPhone = user?.phone || (user?.authMethod === 'google' ? t('Linked to Google', 'مرتبط بـ Google') : '+20 123 456 7890');
+  const displayMethod = user?.authMethod === 'google' ? 'Google' : (user?.authMethod === 'email' ? t('Email & Phone', 'البريد والهاتف') : t('Standard', 'اعتيادي'));
+
   const fields = [
-    { icon: '👤', labelEn: 'Full Name', labelAr: 'الاسم الكامل', value: userName || t('Not set', 'غير محدد'), color: 'bg-blue-50 text-blue-600' },
-    { icon: '📞', labelEn: 'Phone Number', labelAr: 'رقم الهاتف', value: '+20 123 456 7890', color: 'bg-green-50 text-green-600' },
-    { icon: '✉️', labelEn: 'Email', labelAr: 'البريد الإلكتروني', value: 'user@example.com', color: 'bg-purple-50 text-purple-600' },
-    { icon: '📍', labelEn: 'City', labelAr: 'المدينة', value: displayCity, color: 'bg-orange-50 text-orange-600' },
+    { icon: '👤', labelEn: 'Full Name', labelAr: 'الاسم الكامل', value: userName || t('Not set', 'غير محدد'), color: 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400' },
+    { icon: '📞', labelEn: 'Phone Number', labelAr: 'رقم الهاتف', value: displayPhone, color: 'bg-green-50 dark:bg-green-950/40 text-green-600 dark:text-green-400' },
+    { icon: '✉️', labelEn: 'Email Address', labelAr: 'البريد الإلكتروني', value: displayEmail, color: 'bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400' },
+    { icon: '📍', labelEn: 'City', labelAr: 'المدينة', value: displayCity, color: 'bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400' },
+    { icon: '🔑', labelEn: 'Auth Method', labelAr: 'طريقة تسجيل الدخول', value: displayMethod, color: 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400' },
   ];
 
   return (
-    <div className="absolute inset-0 bg-background flex flex-col">
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col transition-colors">
       {/* Header */}
-      <div className="px-6 pt-12 pb-6 bg-primary">
+      <div className="px-6 pt-12 pb-6 bg-primary dark:bg-gray-900 transition-colors">
         <div className="flex items-center gap-4 mb-6">
           <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center cursor-pointer" onClick={() => navigate('Profile')}>
             <BackButton />
           </div>
-          <h1 className="text-xl font-bold text-white">{t('Personal Data', 'البيانات الشخصية')}</h1>
+          <h1 className="text-xl font-bold text-white dark:text-white">{t('Personal Data', 'البيانات الشخصية')}</h1>
         </div>
         {/* Avatar + name in header */}
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-white/30 shrink-0">
+          <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-white/30 dark:border-gray-800 shrink-0">
             {userAvatar
               ? <img src={userAvatar} alt="" className="w-full h-full object-cover" />
               : <div className="w-full h-full bg-white/20 flex items-center justify-center text-white text-2xl font-bold">{userName?.[0]?.toUpperCase() || '?'}</div>
@@ -1154,13 +1466,13 @@ export function PersonalData() {
           </div>
           <div>
             <p className="text-white font-bold text-lg">{userName || t('User', 'مستخدم')}</p>
-            <p className="text-white/60 text-sm">{displayCity}</p>
+            <p className="text-white/60 dark:text-gray-400 text-sm">{displayCity}</p>
           </div>
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto px-6 py-6 -mt-4">
-        <div className="bg-white rounded-3xl shadow-sm overflow-hidden border border-gray-100">
+        <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-800/80">
           {fields.map((field, idx) => (
             <div key={idx}>
               <div className="flex items-center gap-4 p-4">
@@ -1168,18 +1480,18 @@ export function PersonalData() {
                   {field.icon}
                 </div>
                 <div className="flex-1">
-                  <p className="text-xs text-gray-400 font-semibold mb-0.5">{language === 'arabic' ? field.labelAr : field.labelEn}</p>
-                  <p className="font-semibold text-gray-900 text-[15px]">{field.value}</p>
+                  <p className="text-xs text-gray-400 dark:text-gray-500 font-semibold mb-0.5">{language === 'arabic' ? field.labelAr : field.labelEn}</p>
+                  <p className="font-semibold text-gray-900 dark:text-white text-[15px]">{field.value}</p>
                 </div>
               </div>
-              {idx < fields.length - 1 && <div className="h-px bg-gray-100 mx-4" />}
+              {idx < fields.length - 1 && <div className="h-px bg-gray-100 dark:bg-gray-800 mx-4" />}
             </div>
           ))}
         </div>
 
         <button
           onClick={() => navigate('EditProfile')}
-          className="w-full mt-6 py-4 bg-primary text-white rounded-2xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform"
+          className="w-full mt-6 py-4 bg-primary dark:bg-accent text-white dark:text-primary rounded-2xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           {t('Edit Profile', 'تعديل الحساب')}
@@ -1190,48 +1502,52 @@ export function PersonalData() {
 }
 
 export function SavedHousing() {
-  const { language, navigate } = useContext(AppContext);
+  const { language, navigate, savedListings, toggleSaveListing, setSelectedHousing } = useContext(AppContext);
   const t = (en: string, ar: string) => language === 'arabic' ? ar : en;
-  const [saved, setSaved] = useState([
-    { id: 1, titleEn: 'Modern Studio Apartment', titleAr: 'شقة استوديو حديثة', locationEn: 'Saied Street, Tanta', locationAr: 'شارع سعيد، طنطا', priceEn: 'EGP 3,000', priceAr: '٣,٠٠٠ ج.م', beds: 1, baths: 1, img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80' },
-    { id: 2, titleEn: 'Cozy Single Room', titleAr: 'غرفة مفردة مريحة', locationEn: 'Galaa, Tanta', locationAr: 'الجلاء، طنطا', priceEn: 'EGP 1,200', priceAr: '١,٢٠٠ ج.م', beds: 1, baths: 1, img: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=600&q=80' },
-  ]);
-
-  const remove = (id: number) => setSaved(prev => prev.filter(p => p.id !== id));
 
   return (
-    <div className="absolute inset-0 bg-background flex flex-col">
-      <div className="flex items-center gap-4 px-6 pt-12 pb-4 bg-white shadow-sm z-20">
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col transition-colors">
+      <div className="flex items-center gap-4 px-6 pt-12 pb-4 bg-white dark:bg-gray-900 border-b border-transparent dark:border-gray-800 shadow-sm dark:shadow-none z-20 transition-colors">
         <BackButton />
         <div>
-          <h1 className="text-xl font-bold text-gray-900">{t('Saved Housing', 'السكن المحفوظ')}</h1>
-          <p className="text-sm text-gray-500">{saved.length} {t('properties', 'عقار')}</p>
+          <h1 className="text-xl font-bold text-gray-900 dark:text-white">{t('Saved Housing', 'السكن المحفوظ')}</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400">{savedListings.length} {t('properties', 'عقار')}</p>
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-4">
-        {saved.length === 0 ? (
+        {savedListings.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center text-center py-20">
-            <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-5">
+            <div className="w-24 h-24 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center mb-5">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </div>
-            <h3 className="text-lg font-bold text-gray-700 mb-2">{t('No saved housing yet', 'لا يوجد سكن محفوظ بعد')}</h3>
-            <p className="text-gray-400 text-sm mb-6">{t('Browse housing and tap ❤️ to save', 'تصفح السكن واضغط ❤️ للحفظ')}</p>
+            <h3 className="text-lg font-bold text-gray-700 dark:text-gray-300 mb-2">{t('No saved housing yet', 'لا يوجد سكن محفوظ بعد')}</h3>
+            <p className="text-gray-400 dark:text-gray-500 text-sm mb-6">{t('Browse housing and tap ❤️ to save', 'تصفح السكن واضغط ❤️ للحفظ')}</p>
             <button onClick={() => navigate('Housing')} className="bg-primary text-white px-6 py-3 rounded-full font-semibold text-sm active:scale-95 transition-transform">
               {t('Browse Housing', 'تصفح السكن')}
             </button>
           </div>
-        ) : saved.map(prop => (
-          <div key={prop.id} className="bg-white rounded-[24px] p-3 shadow-sm border border-gray-100">
+        ) : savedListings.map((prop, idx) => (
+          <div
+            key={idx}
+            onClick={() => {
+              setSelectedHousing(prop);
+              navigate('HousingDetails');
+            }}
+            className="bg-white dark:bg-gray-900 rounded-[24px] p-3 shadow-sm border border-gray-100 dark:border-gray-800 transition-colors cursor-pointer hover:shadow-md active:scale-[0.985] transition-all"
+          >
             <div className="w-full h-[160px] rounded-[16px] overflow-hidden relative mb-3">
               <img src={prop.img} alt="" className="w-full h-full object-cover" />
-              <div className={`absolute top-3 ${language === 'arabic' ? 'left-3' : 'right-3'} bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full text-sm font-bold text-primary shadow-sm`}>
-                {language === 'arabic' ? prop.priceAr : prop.priceEn}
-                <span className="text-[10px] text-gray-500 font-medium"> {t('/ mo', '/ شهر')}</span>
+              <div className={`absolute top-3 ${language === 'arabic' ? 'left-3' : 'right-3'} bg-white/95 dark:bg-gray-900/95 backdrop-blur-md px-3 py-1.5 rounded-full text-sm font-bold text-primary dark:text-accent shadow-sm transition-colors`}>
+                {language === 'arabic' ? prop.priceAr : prop.price}
+                <span className="text-[10px] text-gray-500 dark:text-gray-400 font-medium"> {t('/ mo', '/ شهر')}</span>
               </div>
               <button
-                onClick={() => remove(prop.id)}
-                className={`absolute top-3 ${language === 'arabic' ? 'right-3' : 'left-3'} bg-white/90 backdrop-blur-md p-2 rounded-full shadow-sm active:scale-90 transition-transform`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleSaveListing(prop);
+                }}
+                className={`absolute top-3 ${language === 'arabic' ? 'right-3' : 'left-3'} bg-white/90 dark:bg-gray-900/90 backdrop-blur-md p-2 rounded-full shadow-sm active:scale-90 transition-transform`}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
@@ -1239,21 +1555,27 @@ export function SavedHousing() {
               </button>
             </div>
             <div className="px-1 pb-1">
-              <h3 className="text-[16px] font-bold text-gray-900 mb-1">{language === 'arabic' ? prop.titleAr : prop.titleEn}</h3>
-              <div className="flex items-center gap-1.5 text-gray-500 mb-3">
+              <h3 className="text-[16px] font-bold text-gray-900 dark:text-white mb-1">{language === 'arabic' ? prop.titleAr : prop.title}</h3>
+              <div className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 mb-3">
                 <MapPin size={13} className="text-accent" />
-                <span className="text-sm">{language === 'arabic' ? prop.locationAr : prop.locationEn}</span>
+                <span className="text-sm">{language === 'arabic' ? prop.locationAr : prop.location}</span>
               </div>
-              <div className="flex items-center gap-4 border-t border-gray-100 pt-2.5">
-                <span className="text-sm text-gray-600 flex items-center gap-1.5">
+              <div className="flex items-center gap-4 border-t border-gray-100 dark:border-gray-800 pt-2.5">
+                <span className="text-sm text-gray-600 dark:text-gray-300 flex items-center gap-1.5">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
                   {prop.beds} {t('Bed', 'سرير')}
                 </span>
-                <span className="text-sm text-gray-600 flex items-center gap-1.5">
+                <span className="text-sm text-gray-600 dark:text-gray-300 flex items-center gap-1.5">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
                   {prop.baths} {t('Bath', 'حمام')}
                 </span>
-                <button onClick={() => navigate('ChatList')} className="ml-auto bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full active:scale-95 transition-transform">
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigate('ChatList');
+                  }}
+                  className="ml-auto bg-primary/10 dark:bg-accent/20 text-primary dark:text-accent text-xs font-bold px-3 py-1.5 rounded-full active:scale-95 transition-transform"
+                >
                   {t('Contact', 'تواصل')}
                 </button>
               </div>
@@ -1270,6 +1592,8 @@ export function EditProfile() {
   const t = (en: string, ar: string) => language === 'arabic' ? ar : en;
   const [name, setName] = useState(user?.name || '');
   const [avatar, setAvatar] = useState(user?.avatar || 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80');
+  const [email, setEmail] = useState(user?.email || '');
+  const [phone, setPhone] = useState(user?.phone || '');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1284,21 +1608,21 @@ export function EditProfile() {
 
   const handleSave = () => {
     if (user) {
-      setUser({ ...user, name, avatar });
+      setUser({ ...user, name, avatar, email, phone });
     } else {
-      setUser({ name, avatar, city: 'Tanta' });
+      setUser({ name, avatar, city: 'Tanta', email, phone });
     }
     goBack();
   };
 
   return (
-    <div className="absolute inset-0 bg-background flex flex-col">
-      <div className="flex items-center gap-4 px-6 pt-12 pb-4 bg-white shadow-sm z-20">
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col transition-colors">
+      <div className="flex items-center gap-4 px-6 pt-12 pb-4 bg-white dark:bg-gray-900 border-b border-transparent dark:border-gray-800 shadow-sm dark:shadow-none z-20 transition-colors">
         <BackButton />
-        <h1 className="text-xl font-bold text-gray-900">{t('Edit Profile', 'تعديل الحساب')}</h1>
+        <h1 className="text-xl font-bold text-gray-900 dark:text-white">{t('Edit Profile', 'تعديل الحساب')}</h1>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-8">
+      <div className="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-6">
         <div className="flex flex-col items-center mt-6">
           {/* Hidden real file input */}
           <input
@@ -1310,7 +1634,7 @@ export function EditProfile() {
           />
           {/* Avatar tap to open gallery */}
           <div
-            className="w-28 h-28 rounded-[32px] overflow-hidden shadow-lg border-4 border-white relative cursor-pointer"
+            className="w-28 h-28 rounded-[32px] overflow-hidden shadow-lg border-4 border-white dark:border-gray-800 relative cursor-pointer"
             onClick={() => fileInputRef.current?.click()}
           >
             <img src={avatar} alt="Profile" className="w-full h-full object-cover" />
@@ -1323,16 +1647,38 @@ export function EditProfile() {
               <span className="text-white font-semibold text-xs">{t('Change', 'تغيير')}</span>
             </div>
           </div>
-          <p className="text-sm text-gray-500 mt-3 font-medium">{t('Tap to choose from gallery', 'اضغط لاختيار من المعرض')}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-3 font-medium">{t('Tap to choose from gallery', 'اضغط لاختيار من المعرض')}</p>
         </div>
 
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-semibold text-gray-900 px-1">{t('Full Name', 'الاسم الكامل')}</label>
+          <label className="text-sm font-semibold text-gray-900 dark:text-gray-300 px-1">{t('Full Name', 'الاسم الكامل')}</label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-2xl border border-gray-200 bg-white py-3.5 px-4 text-[15px] outline-none focus:border-primary transition-colors shadow-sm"
+            className="w-full rounded-2xl border border-gray-200 dark:border-gray-850 bg-white dark:bg-gray-900 py-3.5 px-4 text-[15px] text-gray-900 dark:text-white outline-none focus:border-primary dark:focus:border-accent transition-colors shadow-sm"
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label className="text-sm font-semibold text-gray-900 dark:text-gray-300 px-1">{t('Phone Number', 'رقم الهاتف')}</label>
+          <input
+            type="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className="w-full rounded-2xl border border-gray-200 dark:border-gray-850 bg-white dark:bg-gray-900 py-3.5 px-4 text-[15px] text-gray-900 dark:text-white outline-none focus:border-primary dark:focus:border-accent transition-colors shadow-sm"
+            placeholder="+20 1XX XXX XXXX"
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label className="text-sm font-semibold text-gray-900 dark:text-gray-300 px-1">{t('Email Address', 'البريد الإلكتروني')}</label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full rounded-2xl border border-gray-200 dark:border-gray-850 bg-white dark:bg-gray-900 py-3.5 px-4 text-[15px] text-gray-900 dark:text-white outline-none focus:border-primary dark:focus:border-accent transition-colors shadow-sm"
+            placeholder="example@gmail.com"
           />
         </div>
 
@@ -1350,8 +1696,8 @@ export function PlaceDetails() {
 
   if (!selectedPlace) {
     return (
-      <div className="absolute inset-0 bg-background flex flex-col items-center justify-center">
-        <p>{t('Place not found', 'المكان غير موجود')}</p>
+      <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col items-center justify-center transition-colors">
+        <p className="text-gray-900 dark:text-white">{t('Place not found', 'المكان غير موجود')}</p>
         <AppButton onPress={goBack} className="mt-4">{t('Go Back', 'رجوع')}</AppButton>
       </div>
     );
@@ -1365,33 +1711,33 @@ export function PlaceDetails() {
   const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
 
   return (
-    <div className="absolute inset-0 bg-background flex flex-col overflow-y-auto">
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col overflow-y-auto transition-colors">
       <div className="relative w-full h-72 shrink-0">
         <img src={selectedPlace.img} alt={selectedPlace.titleEn} className="w-full h-full object-cover" />
-        <div className="absolute top-12 left-6 bg-white/70 backdrop-blur-md rounded-full pr-4 p-1 flex items-center shadow-lg transition-transform active:scale-95 cursor-pointer z-10" onClick={goBack}>
+        <div className="absolute top-12 left-6 bg-white/70 dark:bg-gray-900/70 backdrop-blur-md rounded-full pr-4 p-1 flex items-center shadow-lg transition-transform active:scale-95 cursor-pointer z-10" onClick={goBack}>
           <BackButton />
-          <span className={`font-semibold text-gray-800 ${language === 'arabic' ? 'mr-1' : '-ml-1'} text-sm`}>{t('Back', 'رجوع')}</span>
+          <span className={`font-semibold text-gray-800 dark:text-white ${language === 'arabic' ? 'mr-1' : '-ml-1'} text-sm`}>{t('Back', 'رجوع')}</span>
         </div>
       </div>
       
-      <div className="flex-1 bg-white rounded-t-3xl -mt-6 z-10 px-6 pt-8 pb-10 flex flex-col shadow-[0_-8px_30px_rgba(0,0,0,0.12)]">
+      <div className="flex-1 bg-white dark:bg-gray-900 border-t border-transparent dark:border-gray-800/60 rounded-t-3xl -mt-6 z-10 px-6 pt-8 pb-10 flex flex-col shadow-[0_-8px_30px_rgba(0,0,0,0.12)] dark:shadow-none transition-colors">
         <div className="flex justify-between items-start mb-4">
-          <h1 className="text-2xl font-bold text-gray-900 leading-tight w-4/5">{language === 'arabic' ? selectedPlace.titleAr : selectedPlace.titleEn}</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white leading-tight w-4/5">{language === 'arabic' ? selectedPlace.titleAr : selectedPlace.titleEn}</h1>
           <div className="flex gap-1 text-yellow-500 mt-1">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
             </svg>
-            <span className="text-sm font-bold text-gray-800 ml-1">{selectedPlace.stars}.0</span>
+            <span className="text-sm font-bold text-gray-800 dark:text-gray-200 ml-1">{selectedPlace.stars}.0</span>
           </div>
         </div>
 
-        <h3 className="text-lg font-bold text-primary mb-3 mt-4">{t('About', 'حول')}</h3>
-        <p className="text-gray-600 leading-relaxed text-[15px] mb-6">
+        <h3 className="text-lg font-bold text-primary dark:text-accent mb-3 mt-4">{t('About', 'حول')}</h3>
+        <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-[15px] mb-6">
           {language === 'arabic' ? selectedPlace.descriptionAr : selectedPlace.descriptionEn}
         </p>
 
-        <h3 className="text-lg font-bold text-primary mb-3">{t('Location', 'الموقع')}</h3>
-        <div className="w-full h-48 rounded-[20px] overflow-hidden shadow-sm border border-gray-100 mb-6 shrink-0">
+        <h3 className="text-lg font-bold text-primary dark:text-accent mb-3">{t('Location', 'الموقع')}</h3>
+        <div className="w-full h-48 rounded-[20px] overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 mb-6 shrink-0">
           <iframe 
             src={mapSrc}
             width="100%" 
@@ -1470,20 +1816,20 @@ function BottomNav({ active, onSearchFocus }: { active: 'home' | 'search' | 'cha
   ];
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 bg-white shadow-[0_-10px_40px_rgba(0,0,0,0.05)] rounded-t-3xl pt-2 pb-6 px-8 flex justify-between items-center z-30">
+    <div className="absolute bottom-0 left-0 right-0 bg-white dark:bg-gray-900 border-t border-transparent dark:border-gray-800/40 shadow-[0_-10px_40px_rgba(0,0,0,0.05)] dark:shadow-[0_-10px_40px_rgba(0,0,0,0.3)] rounded-t-3xl pt-2 pb-6 px-8 flex justify-between items-center z-30 transition-colors">
       {tabs.map(tab => {
         const isActive = active === tab.id;
         return (
           <button
             key={tab.id}
             onClick={tab.onClick}
-            className="relative flex items-center justify-center"
+            className="relative flex items-center justify-center transition-all duration-300"
             style={{ width: 56, height: 56, marginTop: isActive ? -24 : 0 }}
           >
             <span
-              className={`absolute inset-0 rounded-full transition-all duration-200 ${isActive ? 'bg-primary shadow-lg' : 'bg-transparent'}`}
+              className={`absolute inset-0 rounded-full transition-all duration-200 ${isActive ? 'bg-primary dark:bg-accent shadow-lg dark:shadow-accent/20' : 'bg-transparent'}`}
             />
-            <span className={`relative z-10 transition-colors duration-200 ${isActive ? 'text-white' : 'text-gray-400'}`}>
+            <span className={`relative z-10 transition-colors duration-200 ${isActive ? 'text-white dark:text-primary' : 'text-gray-400 dark:text-gray-500'}`}>
               {tab.icon}
             </span>
           </button>
@@ -1498,24 +1844,24 @@ export function ChatList() {
   const t = (en: string, ar: string) => language === 'arabic' ? ar : en;
 
   return (
-    <div className="absolute inset-0 bg-background flex flex-col">
-      <div className="px-6 pt-12 pb-4 bg-white shadow-sm z-20">
-        <h1 className="text-2xl font-bold text-gray-900">{t('Messages', 'الرسائل')}</h1>
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col transition-colors">
+      <div className="px-6 pt-12 pb-4 bg-white dark:bg-gray-900 border-b border-transparent dark:border-gray-800 shadow-sm dark:shadow-none z-20 transition-colors">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t('Messages', 'الرسائل')}</h1>
       </div>
 
       <div className="flex-1 overflow-y-auto pb-28">
-        <div className="flex flex-col divide-y divide-gray-100">
+        <div className="flex flex-col divide-y divide-gray-100 dark:divide-gray-800">
           {MOCK_CONTACTS.map((contact) => (
             <div
               key={contact.id}
-              className="flex items-center gap-4 px-6 py-4 bg-white hover:bg-gray-50 active:bg-gray-100 cursor-pointer transition-colors"
+              className="flex items-center gap-4 px-6 py-4 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800/60 active:bg-gray-100 dark:active:bg-gray-800 cursor-pointer transition-colors"
               onClick={() => {
                 setSelectedChat(contact);
                 navigate('ChatWindow');
               }}
             >
               <div className="relative shrink-0">
-                <div className={`w-14 h-14 rounded-full overflow-hidden border-2 ${contact.type === 'admin' ? 'border-primary bg-primary p-1' : 'border-transparent'}`}>
+                <div className={`w-14 h-14 rounded-full overflow-hidden border-2 ${contact.type === 'admin' ? 'border-primary dark:border-accent bg-primary dark:bg-accent p-1' : 'border-transparent'}`}>
                   <img
                     src={contact.avatar}
                     alt={contact.name}
@@ -1523,23 +1869,23 @@ export function ChatList() {
                   />
                 </div>
                 {contact.type === 'owner' && (
-                  <div className="absolute bottom-0 right-0 w-4 h-4 bg-green-400 rounded-full border-2 border-white" />
+                  <div className="absolute bottom-0 right-0 w-4 h-4 bg-green-400 rounded-full border-2 border-white dark:border-gray-900" />
                 )}
               </div>
 
               <div className="flex-1 min-w-0">
                 <div className="flex justify-between items-center mb-1">
-                  <span className="font-bold text-gray-900 text-[15px]">{contact.name}</span>
-                  <span className="text-xs text-gray-400 shrink-0 ml-2">{contact.time}</span>
+                  <span className="font-bold text-gray-900 dark:text-white text-[15px]">{contact.name}</span>
+                  <span className="text-xs text-gray-400 dark:text-gray-500 shrink-0 ml-2">{contact.time}</span>
                 </div>
-                <p className={`text-sm truncate ${contact.unread > 0 ? 'text-gray-800 font-semibold' : 'text-gray-500'}`}>
+                <p className={`text-sm truncate ${contact.unread > 0 ? 'text-gray-800 dark:text-gray-200 font-semibold' : 'text-gray-500 dark:text-gray-400'}`}>
                   {language === 'arabic' ? contact.lastMessageAr : contact.lastMessage}
                 </p>
               </div>
 
               {contact.unread > 0 && (
-                <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center shrink-0">
-                  <span className="text-white text-xs font-bold">{contact.unread}</span>
+                <div className="w-6 h-6 bg-primary dark:bg-accent rounded-full flex items-center justify-center shrink-0">
+                  <span className="text-white dark:text-primary text-xs font-bold">{contact.unread}</span>
                 </div>
               )}
             </div>
@@ -1590,16 +1936,17 @@ export function ChatWindow() {
   const [messages, setMessages] = useState<Message[]>(
     selectedChat ? (MOCK_MESSAGES[selectedChat.id] || []) : []
   );
+  const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+  }, [messages, isTyping]);
 
   if (!selectedChat) {
     return (
-      <div className="absolute inset-0 flex items-center justify-center bg-background">
-        <p className="text-gray-500">{t('No chat selected', 'لم يتم اختيار محادثة')}</p>
+      <div className="absolute inset-0 flex items-center justify-center bg-background dark:bg-gray-950">
+        <p className="text-gray-500 dark:text-gray-400">{t('No chat selected', 'لم يتم اختيار محادثة')}</p>
       </div>
     );
   }
@@ -1617,37 +1964,109 @@ export function ChatWindow() {
     setMessages(prev => [...prev, newMsg]);
     setInputText('');
 
-    // Simulate reply after 1.2s
+    // Trigger typing indicator
+    setIsTyping(true);
+
     setTimeout(() => {
-      const replies = [
-        { en: 'Thanks for your message! I\'ll get back to you soon.', ar: 'شكراً على رسالتك! سأرد عليك قريباً.' },
-        { en: 'Got it! Let me check and confirm.', ar: 'حسناً! دعني أتحقق وأؤكد.' },
-        { en: 'Sure, I\'ll arrange that for you.', ar: 'بالتأكيد، سأرتب ذلك لك.' },
-      ];
-      const pick = replies[Math.floor(Math.random() * replies.length)];
+      setIsTyping(false);
+
+      const textLower = trimmed.toLowerCase();
+      let replyEn = "";
+      let replyAr = "";
+
+      // Context-aware auto reply matching
+      if (
+        textLower.includes('سعر') || 
+        textLower.includes('بكام') || 
+        textLower.includes('كم الإيجار') || 
+        textLower.includes('ميزانية') ||
+        textLower.includes('سعره') ||
+        textLower.includes('price') ||
+        textLower.includes('cost') ||
+        textLower.includes('how much')
+      ) {
+        replyEn = "The monthly rent is fully inclusive of electricity, water, high-speed internet, and maintenance. There are no hidden fees!";
+        replyAr = "الإيجار الشهري شامل بالكامل للكهرباء والمياه والإنترنت السريع والصيانة. لا توجد أي رسوم خفية أو إضافية يا صديقي!";
+      } else if (
+        textLower.includes('مكان') || 
+        textLower.includes('موقع') || 
+        textLower.includes('جامعة') || 
+        textLower.includes('عنوان') ||
+        textLower.includes('قريب') ||
+        textLower.includes('الكلية') ||
+        textLower.includes('location') ||
+        textLower.includes('address') ||
+        textLower.includes('university') ||
+        textLower.includes('near')
+      ) {
+        replyEn = "It is extremely close to the campus - only a 5-minute walk! The neighborhood is very quiet, safe, and has plenty of supermarkets and cafes nearby.";
+        replyAr = "السكن قريب جداً من مجمع الكليات والجامعة، حوالي 5 دقائق فقط مشياً! المنطقة هادئة جداً وآمنة وبها سوبرماركت وكافيهات بجوارك.";
+      } else if (
+        textLower.includes('حجز') || 
+        textLower.includes('أشوف') || 
+        textLower.includes('زيارة') || 
+        textLower.includes('معاينة') ||
+        textLower.includes('visit') ||
+        textLower.includes('book') ||
+        textLower.includes('view') ||
+        textLower.includes('inspect')
+      ) {
+        replyEn = "Of course! I would be happy to show you around. Can you come tomorrow afternoon around 4 PM for an inspection?";
+        replyAr = "بالتأكيد! يسعدني جداً استقبالك لمعاينة السكن. هل يناسبك الحضور غداً بعد العصر حوالي الساعة 4 مساءً للمعاينة؟";
+      } else if (
+        textLower.includes('سلام') || 
+        textLower.includes('مرحبا') || 
+        textLower.includes('أهلا') || 
+        textLower.includes('سلام عليكم') || 
+        textLower.includes('hello') ||
+        textLower.includes('hi') ||
+        textLower.includes('hey')
+      ) {
+        replyEn = `Hello! Welcome to Moghtareb. How can I help you today regarding the property?`;
+        replyAr = `وعليكم السلام وأهلاً بك في تطبيق مغترب! كيف يمكنني مساعدتك اليوم بخصوص هذا السكن؟`;
+      } else {
+        const generalReplies = [
+          { 
+            en: "Thank you for your message! I'm happy to answer any questions you have about the rooms and availability.", 
+            ar: "شكراً لرسالتك الطيبة! أنا سعيد جداً بالإجابة على أي استفسار لديك بخصوص الغرف المتاحة والخدمات." 
+          },
+          { 
+            en: "Got it! Let me double check the availability calendar and get back to you in a moment.", 
+            ar: "وصلت رسالتك! دعني أتحقق من جدول التوافر والسرير الشاغر وسأرد عليك حالاً." 
+          },
+          { 
+            en: "That sounds perfect! Let's arrange all the details to make your stay comfortable.", 
+            ar: "هذا رائع جداً! دعنا نرتب كافة التفاصيل لتكون إقامتك معنا مريحة ومميزة." 
+          }
+        ];
+        const pick = generalReplies[Math.floor(Math.random() * generalReplies.length)];
+        replyEn = pick.en;
+        replyAr = pick.ar;
+      }
+
       const replyMsg: Message = {
         id: (Date.now() + 1).toString(),
-        text: pick.en,
-        textAr: pick.ar,
+        text: replyEn,
+        textAr: replyAr,
         fromMe: false,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       setMessages(prev => [...prev, replyMsg]);
-    }, 1200);
+    }, 2000);
   };
 
   const isAdmin = selectedChat.type === 'admin';
 
   return (
-    <div className="absolute inset-0 bg-background flex flex-col">
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col transition-colors">
       {/* Header */}
-      <div className="flex items-center gap-3 px-4 pt-12 pb-4 bg-white shadow-sm z-20">
-        <button onClick={goBack} className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors">
+      <div className="flex items-center gap-3 px-4 pt-12 pb-4 bg-white dark:bg-gray-900 border-b border-transparent dark:border-gray-800 shadow-sm dark:shadow-none z-20 transition-colors">
+        <button onClick={goBack} className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={language === 'arabic' ? 'rotate-180' : ''}>
             <polyline points="15 18 9 12 15 6"/>
           </svg>
         </button>
-        <div className={`w-11 h-11 rounded-full overflow-hidden border-2 shrink-0 ${isAdmin ? 'border-primary bg-primary p-1' : 'border-gray-200'}`}>
+        <div className={`w-11 h-11 rounded-full overflow-hidden border-2 shrink-0 ${isAdmin ? 'border-primary dark:border-accent bg-primary dark:bg-accent p-1' : 'border-gray-200 dark:border-gray-850'}`}>
           <img
             src={selectedChat.avatar}
             alt={selectedChat.name}
@@ -1655,13 +2074,13 @@ export function ChatWindow() {
           />
         </div>
         <div className="flex-1">
-          <p className="font-bold text-gray-900 text-[15px] leading-tight">{selectedChat.name}</p>
+          <p className="font-bold text-gray-900 dark:text-white text-[15px] leading-tight">{selectedChat.name}</p>
           <p className="text-xs text-green-500 font-medium">
             {selectedChat.type === 'owner' ? t('Online', 'متصل الآن') : selectedChat.type === 'admin' ? t('Support', 'الدعم') : t('Student', 'طالب')}
           </p>
         </div>
-        <button className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors text-gray-500">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        <button className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-500 dark:text-gray-400">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
         </button>
       </div>
 
@@ -1676,7 +2095,7 @@ export function ChatWindow() {
             className={`flex ${msg.fromMe ? 'justify-end' : 'justify-start'}`}
           >
             {!msg.fromMe && (
-              <div className={`w-8 h-8 rounded-full overflow-hidden shrink-0 mr-2 ${isAdmin ? 'bg-primary p-0.5' : ''}`}>
+              <div className={`w-8 h-8 rounded-full overflow-hidden shrink-0 mr-2 ${isAdmin ? 'bg-primary dark:bg-accent p-0.5' : ''}`}>
                 <img
                   src={selectedChat.avatar}
                   alt=""
@@ -1687,38 +2106,64 @@ export function ChatWindow() {
             <div className={`max-w-[72%] ${msg.fromMe ? '' : ''}`}>
               <div className={`px-4 py-3 rounded-2xl text-[14px] leading-relaxed shadow-sm ${
                 msg.fromMe
-                  ? 'bg-primary text-white rounded-br-sm'
-                  : 'bg-white text-gray-800 rounded-bl-sm border border-gray-100'
+                  ? 'bg-primary dark:bg-accent text-white dark:text-primary rounded-br-sm'
+                  : 'bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 rounded-bl-sm border border-gray-100 dark:border-gray-800'
               }`}>
                 {language === 'arabic' ? msg.textAr : msg.text}
               </div>
-              <p className={`text-[10px] text-gray-400 mt-1 ${msg.fromMe ? 'text-right' : 'text-left'}`}>
+              <p className={`text-[10px] text-gray-400 dark:text-gray-500 mt-1 ${msg.fromMe ? 'text-right' : 'text-left'}`}>
                 {msg.time}
               </p>
             </div>
           </motion.div>
         ))}
+        {isTyping && (
+          <motion.div
+            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.95 }}
+            className="flex justify-start"
+          >
+            <div className={`w-8 h-8 rounded-full overflow-hidden shrink-0 mr-2 ${isAdmin ? 'bg-primary dark:bg-accent p-0.5' : ''}`}>
+              <img
+                src={selectedChat.avatar}
+                alt=""
+                className={`w-full h-full rounded-full ${isAdmin ? 'object-contain brightness-0 invert' : 'object-cover'}`}
+              />
+            </div>
+            <div className="max-w-[72%]">
+              <div className="px-4 py-3 rounded-2xl bg-white dark:bg-gray-900 rounded-bl-sm border border-gray-100 dark:border-gray-800 shadow-sm flex items-center gap-1.5 min-w-[65px] h-[40px] justify-center">
+                <span className="w-2 h-2 bg-gray-400 dark:bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '0ms', animationDuration: '0.6s' }} />
+                <span className="w-2 h-2 bg-gray-400 dark:bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '150ms', animationDuration: '0.6s' }} />
+                <span className="w-2 h-2 bg-gray-400 dark:bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '300ms', animationDuration: '0.6s' }} />
+              </div>
+              <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-1 pl-1" style={{ textAlign: language === 'arabic' ? 'right' : 'left' }}>
+                {t('typing...', 'يكتب الآن...')}
+              </p>
+            </div>
+          </motion.div>
+        )}
         <div ref={messagesEndRef} />
       </div>
 
       {/* Input */}
-      <div className="bg-white border-t border-gray-100 px-4 py-3 flex items-center gap-3">
-        <button className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors shrink-0">
+      <div className="bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 px-4 py-3 flex items-center gap-3 transition-colors">
+        <button className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-850 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors shrink-0">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
         </button>
-        <div className="flex-1 bg-gray-100 rounded-full px-4 py-2.5 flex items-center">
+        <div className="flex-1 bg-gray-100 dark:bg-gray-850 rounded-full px-4 py-2.5 flex items-center transition-colors">
           <input
             type="text"
             placeholder={t('Type a message...', 'اكتب رسالة...')}
             value={inputText}
             onChange={e => setInputText(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') handleSend(); }}
-            className="flex-1 bg-transparent text-sm text-gray-800 outline-none placeholder-gray-400"
+            className="flex-1 bg-transparent text-sm text-gray-800 dark:text-white outline-none placeholder-gray-400 dark:placeholder-gray-500"
           />
         </div>
         <button
           onClick={handleSend}
-          className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all ${inputText.trim() ? 'bg-primary text-white shadow-md active:scale-95' : 'bg-gray-200 text-gray-400'}`}
+          className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all ${inputText.trim() ? 'bg-primary dark:bg-accent text-white dark:text-primary shadow-md active:scale-95' : 'bg-gray-200 dark:bg-gray-850 text-gray-400 dark:text-gray-600'}`}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={language === 'arabic' ? 'rotate-180' : ''}>
             <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
@@ -1742,9 +2187,10 @@ const BOT_RESPONSES = [
 ];
 
 export function HousingDetails() {
-  const { selectedHousing, goBack, language, navigate, setSelectedChat } = useContext(AppContext);
+  const { selectedHousing, goBack, language, navigate, setSelectedChat, savedListings, toggleSaveListing } = useContext(AppContext);
   const t = (en: string, ar: string) => language === 'arabic' ? ar : en;
   const [inputText, setInputText] = useState('');
+  const [isBotTyping, setIsBotTyping] = useState(false);
   const [activeTab, setActiveTab] = useState<'details' | 'chat'>('details');
   const [imgError, setImgError] = useState(false);
   const [botMsgs, setBotMsgs] = useState<BotMsg[]>([
@@ -1756,22 +2202,22 @@ export function HousingDetails() {
       time: 'Now'
     }
   ]);
-  const [saved, setSaved] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [botMsgs]);
+  }, [botMsgs, isBotTyping]);
 
   if (!selectedHousing) {
     return (
-      <div className="absolute inset-0 flex items-center justify-center bg-background">
-        <p className="text-gray-500">{t('No property selected', 'لم يتم تحديد وحدة')}</p>
+      <div className="absolute inset-0 flex items-center justify-center bg-background dark:bg-gray-950">
+        <p className="text-gray-500 dark:text-gray-400">{t('No property selected', 'لم يتم تحديد وحدة')}</p>
       </div>
     );
   }
 
   const h = selectedHousing;
+  const isSaved = savedListings.some(item => item.title === h.title && item.location === h.location);
 
   const handleSend = () => {
     const trimmed = inputText.trim();
@@ -1784,16 +2230,64 @@ export function HousingDetails() {
     };
     setBotMsgs(prev => [...prev, userMsg]);
     setInputText('');
+    setIsBotTyping(true);
 
-    setTimeout(() => {
+    fetch('/api/bot', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: trimmed,
+        history: botMsgs.map(msg => ({
+          sender: msg.fromBot ? 'bot' : 'user',
+          text: language === 'arabic' ? msg.textAr : msg.text
+        })),
+        propertyContext: {
+          title: h.title,
+          location: h.location,
+          price: h.price,
+          beds: h.beds,
+          baths: h.baths,
+          descriptionEn: h.descriptionEn,
+          descriptionAr: h.descriptionAr
+        },
+        language: language === 'arabic' ? 'ar' : 'en'
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      setIsBotTyping(false);
+      if (data.fallback) {
+        // Fallback to rules/mock responses if API key is not present or error flags fallback
+        const pick = BOT_RESPONSES[Math.floor(Math.random() * BOT_RESPONSES.length)];
+        setBotMsgs(prev => [...prev, {
+          id: Date.now().toString(),
+          text: pick.en, textAr: pick.ar,
+          fromBot: true,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        }]);
+      } else {
+        setBotMsgs(prev => [...prev, {
+          id: Date.now().toString(),
+          text: data.reply, textAr: data.reply,
+          fromBot: true,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        }]);
+      }
+    })
+    .catch(err => {
+      console.error('Error connecting to chatbot server:', err);
+      setIsBotTyping(false);
+      // Fallback to rules/mock responses if error occurs
       const pick = BOT_RESPONSES[Math.floor(Math.random() * BOT_RESPONSES.length)];
       setBotMsgs(prev => [...prev, {
-        id: (Date.now() + 1).toString(),
+        id: Date.now().toString(),
         text: pick.en, textAr: pick.ar,
         fromBot: true,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       }]);
-    }, 1000 + Math.random() * 600);
+    });
   };
 
   const typeColors: Record<string, string> = {
@@ -1804,12 +2298,12 @@ export function HousingDetails() {
   };
 
   return (
-    <div className="absolute inset-0 bg-background flex flex-col">
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col transition-colors">
 
       {/* Hero image */}
       <div className="relative w-full h-[260px] shrink-0">
         {imgError || !h.img ? (
-          <div className="w-full h-full bg-gray-200 flex items-center justify-center">
+          <div className="w-full h-full bg-gray-250 dark:bg-gray-800 flex items-center justify-center">
             <HomeIcon size={48} className="text-gray-400" />
           </div>
         ) : (
@@ -1826,20 +2320,21 @@ export function HousingDetails() {
         <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-5 pt-11">
           <button
             onClick={goBack}
-            className="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform"
+            className="w-10 h-10 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform text-gray-800 dark:text-white"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#213144" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={language === 'arabic' ? 'rotate-180' : ''}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={language === 'arabic' ? 'rotate-180' : ''}>
               <polyline points="15 18 9 12 15 6"/>
             </svg>
           </button>
           <button
-            onClick={() => setSaved(s => !s)}
-            className="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform"
+            onClick={() => toggleSaveListing(h)}
+            className="w-10 h-10 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform"
           >
             <svg width="20" height="20" viewBox="0 0 24 24"
-              fill={saved ? '#ef4444' : 'none'}
-              stroke={saved ? '#ef4444' : '#213144'}
+              fill={isSaved ? '#E86A58' : 'none'}
+              stroke={isSaved ? '#E86A58' : 'currentColor'}
               strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+              className={isSaved ? 'text-red-500' : 'text-gray-800 dark:text-white'}
             >
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
             </svg>
@@ -1848,27 +2343,27 @@ export function HousingDetails() {
 
         {/* Price badge on image */}
         <div className="absolute bottom-4 left-5">
-          <div className="bg-white/95 backdrop-blur-md px-4 py-2 rounded-full shadow-lg flex items-baseline gap-1">
-            <span className="text-primary font-bold text-lg">{language === 'arabic' ? h.priceAr : h.price}</span>
-            <span className="text-gray-400 text-xs font-medium">{t('/ month', '/ شهر')}</span>
+          <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-md px-4 py-2 rounded-full shadow-lg flex items-baseline gap-1 transition-colors">
+            <span className="text-primary dark:text-accent font-bold text-lg">{language === 'arabic' ? h.priceAr : h.price}</span>
+            <span className="text-gray-400 dark:text-gray-500 text-xs font-medium">{t('/ month', '/ شهر')}</span>
           </div>
         </div>
 
         {/* Type badge */}
         <div className="absolute bottom-4 right-5">
-          <span className={`px-3 py-1.5 rounded-full text-xs font-bold shadow-md ${typeColors[h.type] || 'bg-gray-100 text-gray-600'} bg-white/95 backdrop-blur-md`}>
+          <span className={`px-3 py-1.5 rounded-full text-xs font-bold shadow-md ${typeColors[h.type] || 'bg-gray-100 text-gray-600'} bg-white/95 dark:bg-gray-900/95 backdrop-blur-md dark:text-white transition-colors`}>
             {h.type}
           </span>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex bg-white border-b border-gray-100 px-6 pt-1 shrink-0">
+      <div className="flex bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-850 px-6 pt-1 shrink-0 transition-colors">
         {(['details', 'chat'] as const).map(tab => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`flex-1 py-3 text-sm font-bold border-b-2 transition-colors ${activeTab === tab ? 'border-primary text-primary' : 'border-transparent text-gray-400'}`}
+            className={`flex-1 py-3 text-sm font-bold border-b-2 transition-colors ${activeTab === tab ? 'border-primary dark:border-accent text-primary dark:text-accent' : 'border-transparent text-gray-400 dark:text-gray-500'}`}
           >
             {tab === 'details' ? t('Details', 'التفاصيل') : t('Ask the Bot 🤖', 'اسأل البوت 🤖')}
           </button>
@@ -1888,10 +2383,10 @@ export function HousingDetails() {
           >
             {/* Title & location */}
             <div>
-              <h1 className="text-[20px] font-bold text-gray-900 leading-tight mb-2">
+              <h1 className="text-[20px] font-bold text-gray-900 dark:text-white leading-tight mb-2">
                 {language === 'arabic' ? h.titleAr : h.title}
               </h1>
-              <div className="flex items-center gap-1.5 text-gray-500">
+              <div className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
                 <MapPin size={15} className="text-accent shrink-0" />
                 <span className="text-sm font-medium">{language === 'arabic' ? h.locationAr : h.location}</span>
               </div>
@@ -1904,33 +2399,33 @@ export function HousingDetails() {
                 { icon: '🚿', label: t('Baths', 'حمامات'), value: String(h.baths) },
                 { icon: '🏷', label: t('Type', 'نوع'), value: h.type },
               ].map(stat => (
-                <div key={stat.label} className="bg-white rounded-2xl p-3.5 text-center shadow-sm border border-gray-100">
+                <div key={stat.label} className="bg-white dark:bg-gray-900 rounded-2xl p-3.5 text-center shadow-sm border border-gray-100 dark:border-gray-800 transition-colors">
                   <div className="text-2xl mb-1">{stat.icon}</div>
-                  <div className="font-bold text-gray-900 text-[13px]">{stat.value}</div>
-                  <div className="text-[10px] text-gray-400 font-medium">{stat.label}</div>
+                  <div className="font-bold text-gray-900 dark:text-white text-[13px]">{stat.value}</div>
+                  <div className="text-[10px] text-gray-400 dark:text-gray-500 font-medium">{stat.label}</div>
                 </div>
               ))}
             </div>
 
             {/* Description */}
-            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
-              <h3 className="text-[15px] font-bold text-primary mb-2">{t('About this unit', 'عن هذه الوحدة')}</h3>
-              <p className="text-gray-600 text-[14px] leading-relaxed">
+            <div className="bg-white dark:bg-gray-900 rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 transition-colors">
+              <h3 className="text-[15px] font-bold text-primary dark:text-accent mb-2">{t('About this unit', 'عن هذه الوحدة')}</h3>
+              <p className="text-gray-600 dark:text-gray-300 text-[14px] leading-relaxed">
                 {language === 'arabic' ? h.descriptionAr : h.descriptionEn}
               </p>
             </div>
 
             {/* Owner card */}
-            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center gap-4">
-              <div className="w-14 h-14 rounded-[18px] overflow-hidden border-2 border-gray-100 shrink-0">
+            <div className="bg-white dark:bg-gray-900 rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 flex items-center gap-4 transition-colors">
+              <div className="w-14 h-14 rounded-[18px] overflow-hidden border-2 border-gray-100 dark:border-gray-800 shrink-0">
                 {h.ownerAvatar
                   ? <img src={h.ownerAvatar} alt="" className="w-full h-full object-cover" onError={e => { (e.target as HTMLImageElement).style.display='none'; }} />
                   : <div className="w-full h-full bg-primary/10 flex items-center justify-center text-primary text-xl font-bold">{h.ownerName?.[0] || 'O'}</div>
                 }
               </div>
               <div className="flex-1">
-                <p className="text-xs text-gray-400 font-semibold mb-0.5">{t('Property Owner', 'صاحب الوحدة')}</p>
-                <p className="font-bold text-gray-900">{h.ownerName || 'Owner'}</p>
+                <p className="text-xs text-gray-400 dark:text-gray-500 font-semibold mb-0.5">{t('Property Owner', 'صاحب الوحدة')}</p>
+                <p className="font-bold text-gray-900 dark:text-white">{h.ownerName || 'Owner'}</p>
                 <div className="flex items-center gap-1 mt-0.5">
                   <div className="w-2 h-2 rounded-full bg-green-400" />
                   <span className="text-xs text-green-600 font-medium">{t('Online', 'متصل')}</span>
@@ -1947,7 +2442,7 @@ export function HousingDetails() {
                   });
                   navigate('ChatWindow');
                 }}
-                className="bg-primary text-white text-xs font-bold px-4 py-2 rounded-full active:scale-95 transition-transform"
+                className="bg-primary dark:bg-accent text-white dark:text-primary text-xs font-bold px-4 py-2 rounded-full active:scale-95 transition-transform"
               >
                 {t('Message', 'رسالة')}
               </button>
@@ -2014,6 +2509,23 @@ export function HousingDetails() {
                   </div>
                 </motion.div>
               ))}
+              {isBotTyping && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex justify-start"
+                >
+                  <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-sm mr-2 shrink-0 font-bold">🤖</div>
+                  <div className="max-w-[72%]">
+                    <div className="px-4 py-3 rounded-2xl bg-white text-gray-800 rounded-bl-sm border border-gray-100 shadow-sm flex items-center gap-1.5">
+                      <span className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
+                      <span className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
+                      <span className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
               <div ref={messagesEndRef} />
             </div>
 
@@ -2089,6 +2601,306 @@ export function HousingDetails() {
           </button>
         </motion.div>
       )}
+    </div>
+  );
+}
+
+export function AddListing() {
+  const { user, goBack, language, addHousingListing } = useContext(AppContext);
+  const userCity = user?.city || 'Tanta';
+  const t = (en: string, ar: string) => language === 'arabic' ? ar : en;
+
+  // Form states
+  const [title, setTitle] = useState('');
+  const [titleAr, setTitleAr] = useState('');
+  const [city, setCity] = useState(userCity);
+  const [location, setLocation] = useState('');
+  const [locationAr, setLocationAr] = useState('');
+  const [priceNum, setPriceNum] = useState('');
+  const [type, setType] = useState('Apartment');
+  const [beds, setBeds] = useState(1);
+  const [baths, setBaths] = useState(1);
+  const [descriptionEn, setDescriptionEn] = useState('');
+  const [descriptionAr, setDescriptionAr] = useState('');
+
+  // Curated premium images picker
+  const presetImages = [
+    { id: '1', url: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80', label: t('Cozy Studio', 'استوديو دافئ') },
+    { id: '2', url: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=600&q=80', label: t('Single Room', 'غرفة مستقلة') },
+    { id: '3', url: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80', label: t('Shared Room', 'غرفة مشتركة') },
+    { id: '4', url: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&q=80', label: t('Luxury Suite', 'شقة فاخرة') }
+  ];
+  const [selectedImg, setSelectedImg] = useState(presetImages[0].url);
+  const [customImgUrl, setCustomImgUrl] = useState('');
+
+  // Success celebration state
+  const [showCelebration, setShowCelebration] = useState(false);
+
+  const handlePost = () => {
+    // Basic validations
+    if (!title.trim() || !titleAr.trim() || !location.trim() || !locationAr.trim() || !priceNum.trim()) {
+      alert(t('Please fill all required fields in Arabic and English.', 'يرجى ملء جميع الحقول المطلوبة باللغتين العربية والإنجليزية.'));
+      return;
+    }
+
+    const priceEgpVal = parseInt(priceNum.replace(/[^\d]/g, ''), 10) || 0;
+    if (priceEgpVal <= 0) {
+      alert(t('Price must be greater than 0', 'يجب أن يكون السعر أكبر من 0'));
+      return;
+    }
+
+    const finalImg = customImgUrl.trim() !== '' ? customImgUrl.trim() : selectedImg;
+
+    // Create listing object
+    const newListing: HousingListing = {
+      title: title.trim(),
+      titleAr: titleAr.trim(),
+      location: location.trim(),
+      locationAr: locationAr.trim(),
+      price: `EGP ${priceEgpVal.toLocaleString()}`,
+      priceAr: `${priceEgpVal.toLocaleString()} ج.م`,
+      beds,
+      baths,
+      type,
+      img: finalImg,
+      ownerName: user?.name || t('User Owner', 'صاحب العقار'),
+      ownerAvatar: user?.avatar || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80',
+      descriptionEn: descriptionEn.trim() || 'A premium unit loaded with amenities, high-speed WiFi, and quiet environment.',
+      descriptionAr: descriptionAr.trim() || 'وحدة سكنية ممتازة مزودة بمرافق متكاملة، إنترنت سريع، وبيئة هادئة.',
+      mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.trim())}`,
+      city
+    };
+
+    addHousingListing(newListing);
+    setShowCelebration(true);
+
+    setTimeout(() => {
+      setShowCelebration(false);
+      goBack();
+    }, 2000);
+  };
+
+  const cities = ['Tanta', 'Cairo', 'Alexandria', 'El mansoura'];
+
+  return (
+    <div className="absolute inset-0 bg-background dark:bg-gray-950 flex flex-col overflow-y-auto transition-colors z-20">
+      {/* Header */}
+      <div className="flex items-center gap-4 px-6 pt-12 pb-4 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 shadow-sm z-20 transition-colors shrink-0">
+        <BackButton />
+        <h1 className="text-xl font-bold text-gray-900 dark:text-white">{t('Post a Listing', 'إضافة إعلان سكن')}</h1>
+      </div>
+
+      <div className="flex-1 px-6 py-6 flex flex-col gap-6">
+        {/* Title fields */}
+        <div className="grid grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('Title (En)*', 'العنوان (بالإنجليزي)*')}</label>
+            <input
+              type="text"
+              placeholder="e.g. Modern Studio"
+              value={title}
+              onChange={e => setTitle(e.target.value)}
+              className="w-full rounded-2xl border border-gray-200 dark:border-gray-850 bg-white dark:bg-gray-900 py-3 px-4 text-sm text-gray-900 dark:text-white outline-none focus:border-primary dark:focus:border-accent"
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('Title (Ar)*', 'العنوان (بالعربي)*')}</label>
+            <input
+              type="text"
+              placeholder="مثال: استوديو حديث"
+              value={titleAr}
+              onChange={e => setTitleAr(e.target.value)}
+              className="w-full rounded-2xl border border-gray-200 dark:border-gray-850 bg-white dark:bg-gray-900 py-3 px-4 text-sm text-gray-900 dark:text-white outline-none focus:border-primary dark:focus:border-accent"
+            />
+          </div>
+        </div>
+
+        {/* City and Rent Price */}
+        <div className="grid grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('City*', 'المدينة*')}</label>
+            <select
+              value={city}
+              onChange={e => setCity(e.target.value)}
+              className="w-full rounded-2xl border border-gray-250 dark:border-gray-850 bg-white dark:bg-gray-900 py-3 px-4 text-sm text-gray-950 dark:text-white outline-none focus:border-primary dark:focus:border-accent"
+            >
+              {cities.map(c => (
+                <option key={c} value={c}>
+                  {c === 'Tanta' ? t('Tanta', 'طنطا') : c === 'Cairo' ? t('Cairo', 'القاهرة') : c === 'Alexandria' ? t('Alexandria', 'الإسكندرية') : t('Mansoura', 'المنصورة')}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('Monthly Rent (EGP)*', 'الإيجار الشهري (ج.م)*')}</label>
+            <input
+              type="number"
+              placeholder="e.g. 2500"
+              value={priceNum}
+              onChange={e => setPriceNum(e.target.value)}
+              className="w-full rounded-2xl border border-gray-200 dark:border-gray-850 bg-white dark:bg-gray-900 py-3 px-4 text-sm text-gray-900 dark:text-white outline-none focus:border-primary dark:focus:border-accent"
+            />
+          </div>
+        </div>
+
+        {/* Detailed Address fields */}
+        <div className="grid grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('Address (En)*', 'العنوان بالتفصيل (En)*')}</label>
+            <input
+              type="text"
+              placeholder="e.g. Moheb St, Tanta"
+              value={location}
+              onChange={e => setLocation(e.target.value)}
+              className="w-full rounded-2xl border border-gray-200 dark:border-gray-850 bg-white dark:bg-gray-900 py-3 px-4 text-sm text-gray-900 dark:text-white outline-none focus:border-primary dark:focus:border-accent"
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('Address (Ar)*', 'العنوان بالتفصيل (Ar)*')}</label>
+            <input
+              type="text"
+              placeholder="مثال: شارع محب، طنطا"
+              value={locationAr}
+              onChange={e => setLocationAr(e.target.value)}
+              className="w-full rounded-2xl border border-gray-200 dark:border-gray-850 bg-white dark:bg-gray-900 py-3 px-4 text-sm text-gray-900 dark:text-white outline-none focus:border-primary dark:focus:border-accent"
+            />
+          </div>
+        </div>
+
+        {/* Beds & Baths Pickers */}
+        <div className="grid grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('Beds Count', 'عدد السرائر')}</label>
+            <div className="flex items-center gap-3">
+              <button type="button" onClick={() => setBeds(b => Math.max(1, b - 1))} className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-bold active:scale-90 select-none">-</button>
+              <span className="font-bold text-sm text-gray-900 dark:text-white w-6 text-center">{beds}</span>
+              <button type="button" onClick={() => setBeds(b => b + 1)} className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-bold active:scale-90 select-none">+</button>
+            </div>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('Baths Count', 'عدد الحمامات')}</label>
+            <div className="flex items-center gap-3">
+              <button type="button" onClick={() => setBaths(b => Math.max(1, b - 1))} className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-bold active:scale-90 select-none">-</button>
+              <span className="font-bold text-sm text-gray-900 dark:text-white w-6 text-center">{baths}</span>
+              <button type="button" onClick={() => setBaths(b => b + 1)} className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-bold active:scale-90 select-none">+</button>
+            </div>
+          </div>
+        </div>
+
+        {/* Property Type Choice */}
+        <div className="flex flex-col gap-1.5">
+          <label className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('Property Type', 'تصنيف السكن')}</label>
+          <div className="flex flex-wrap gap-2">
+            {['Apartment', 'Room', 'Shared', 'Studio'].map(tType => (
+              <button
+                key={tType}
+                type="button"
+                onClick={() => setType(tType)}
+                className={`py-2 px-4 rounded-xl text-xs font-bold border transition-all ${type === tType ? 'bg-primary dark:bg-accent text-white dark:text-primary border-primary dark:border-accent' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-800'}`}
+              >
+                {tType === 'Apartment' ? t('Apartment', 'شقة') : tType === 'Room' ? t('Single Room', 'غرفة مستقلة') : tType === 'Shared' ? t('Shared Room', 'غرفة مشتركة') : t('Studio', 'استوديو')}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Visual Gallery Image Picker */}
+        <div className="flex flex-col gap-2">
+          <label className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('Choose Housing Image Preview', 'اختر صورة توضيحية للسكن')}</label>
+          <div className="flex gap-2 overflow-x-auto no-scrollbar py-1">
+            {presetImages.map(imgObj => (
+              <button
+                key={imgObj.id}
+                type="button"
+                onClick={() => {
+                  setSelectedImg(imgObj.url);
+                  setCustomImgUrl('');
+                }}
+                className={`flex flex-col shrink-0 w-24 rounded-2xl overflow-hidden border-2 transition-all p-1 bg-white dark:bg-gray-900 ${selectedImg === imgObj.url && customImgUrl === '' ? 'border-primary dark:border-accent shadow-md scale-95' : 'border-transparent opacity-75'}`}
+              >
+                <img src={imgObj.url} alt="" className="w-full h-14 object-cover rounded-xl mb-1" />
+                <span className="text-[10px] text-gray-600 dark:text-gray-300 font-bold block text-center truncate">{imgObj.label}</span>
+              </button>
+            ))}
+          </div>
+          {/* Custom image URL option */}
+          <input
+            type="text"
+            placeholder={t('Or paste custom image URL...', 'أو الصق رابط صورة مخصص هنا...')}
+            value={customImgUrl}
+            onChange={e => {
+              setCustomImgUrl(e.target.value);
+            }}
+            className="w-full rounded-2xl border border-gray-200 dark:border-gray-850 bg-white dark:bg-gray-900 py-3 px-4 text-xs text-gray-900 dark:text-white outline-none focus:border-primary dark:focus:border-accent mt-1"
+          />
+        </div>
+
+        {/* Description inputs */}
+        <div className="grid grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('Description (En)', 'الوصف (En)')}</label>
+            <textarea
+              rows={2}
+              placeholder="Features, amenities, WiFi, AC..."
+              value={descriptionEn}
+              onChange={e => setDescriptionEn(e.target.value)}
+              className="w-full rounded-2xl border border-gray-200 dark:border-gray-850 bg-white dark:bg-gray-900 py-3 px-4 text-sm text-gray-900 dark:text-white outline-none focus:border-primary dark:focus:border-accent resize-none"
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('Description (Ar)', 'الوصف (Ar)')}</label>
+            <textarea
+              rows={2}
+              placeholder="المميزات، الخدمات، تكييف، إنترنت..."
+              value={descriptionAr}
+              onChange={e => setDescriptionAr(e.target.value)}
+              className="w-full rounded-2xl border border-gray-200 dark:border-gray-850 bg-white dark:bg-gray-900 py-3 px-4 text-sm text-gray-900 dark:text-white outline-none focus:border-primary dark:focus:border-accent resize-none"
+            />
+          </div>
+        </div>
+
+        {/* Post CTA */}
+        <div className="mt-6 pb-4">
+          <AppButton onPress={handlePost}>{t('Publish Listing', 'نشر الإعلان')}</AppButton>
+        </div>
+      </div>
+
+      {/* SUCCESS CELEBRATION MODAL OVERLAY */}
+      <AnimatePresence>
+        {showCelebration && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-0 bg-primary/95 dark:bg-gray-950/98 z-50 flex flex-col items-center justify-center p-6 text-center backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.3, rotate: -45 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ type: "spring", bounce: 0.5, delay: 0.1 }}
+              className="w-24 h-24 bg-accent dark:bg-accent rounded-full flex items-center justify-center shadow-2xl mb-8"
+            >
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </motion.div>
+            <motion.h2
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="text-2xl font-bold text-white mb-2"
+            >
+              {t('Listing Published!', 'تم نشر الإعلان بنجاح!')}
+            </motion.h2>
+            <motion.p
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className="text-white/70 text-sm"
+            >
+              {t('Your unit is now live in the student feeds.', 'سكنك متوفر الآن لجميع المغتربين والطلاب في القائمة.')}
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
